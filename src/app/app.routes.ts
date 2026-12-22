@@ -1,44 +1,16 @@
 import { Routes } from '@angular/router';
-import { HeroComponent } from './components/hero/hero.component';
-import { AboutComponent } from './components/about/about.component';
-import { SkillsComponent } from './components/skills/skills.component';
-import { PortfolioComponent } from './components/projects/projects.component';
-import { ContactComponent } from './components/contact/contact.component';
 import { PrivacyComponent } from './pages/privacy/privacy.component';
+import { LegalNoticeComponent } from './pages/legal-notice/legal-notice.component';
 
+/**
+ * The home page sections are rendered directly in app.html.
+ * Only the legal pages are separate routes.
+ */
 export const routes: Routes = [
-  {
-    path: '',
-    component: HeroComponent,
-    data: { title: 'Naiba Radshabov - Full Stack Developer' }
-  },
-  {
-    path: 'about',
-    component: AboutComponent,
-    data: { title: 'About Me' }
-  },
-  {
-    path: 'skills',
-    component: SkillsComponent,
-    data: { title: 'Skills' }
-  },
-  {
-    path: 'portfolio',
-    component: PortfolioComponent,
-    data: { title: 'Portfolio' }
-  },
-  {
-    path: 'contact',
-    component: ContactComponent,
-    data: { title: 'Contact' }
-  },
-  {
-    path: 'privacy',
-    component: PrivacyComponent,
-    data: { title: 'Privacy Policy' }
-  },
-  {
-    path: '**',
-    redirectTo: ''
-  }
+  { path: '', pathMatch: 'full', children: [] },
+  { path: 'privacy', component: PrivacyComponent, title: 'Privacy Policy | Naiba Radshabov' },
+  { path: 'legal-notice', component: LegalNoticeComponent, title: 'Legal Notice | Naiba Radshabov' },
+  { path: '**', redirectTo: '' }
 ];
+
+export const LEGAL_PAGE_PATHS = ['/privacy', '/legal-notice'];

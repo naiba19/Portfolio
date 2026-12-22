@@ -1,5 +1,6 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService, Language } from '../../services/language.service';
 import { ScrollService } from '../../services/scroll.service';
@@ -17,7 +18,8 @@ export class HeaderComponent implements OnInit {
 
   constructor(
     private languageService: LanguageService,
-    private scrollService: ScrollService
+    private scrollService: ScrollService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -48,12 +50,21 @@ export class HeaderComponent implements OnInit {
 
   scrollToHome(): void {
     this.closeMenu();
-    this.scrollService.scrollToTop();
+    this.goHomeThen(() => this.scrollService.scrollToTop());
   }
 
   navigateTo(sectionId: string): void {
     this.closeMenu();
-    this.scrollService.scrollToSection(sectionId);
+    this.goHomeThen(() => this.scrollService.scrollToSection(sectionId));
+  }
+
+  /** On a legal page, return to the home page first, then run the scroll action. */
+  private goHomeThen(scroll: () => void): void {
+    if (this.router.url === '/') {
+      scroll();
+    } else {
+      this.router.navigate(['/']).then(() => scroll());
+    }
   }
 
 }

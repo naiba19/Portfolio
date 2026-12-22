@@ -107,6 +107,13 @@
       padding-bottom: 0;
     }
 
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: flex-end;
+    }
+
     .footer-legal {
       font-size: 14px;
       text-align: right;
@@ -144,7 +151,8 @@
         align-items: flex-start;
       }
 
-      .footer-socials {
+      .footer-socials,
+      .footer-legal-links {
         justify-content: flex-start;
       }
 

@@ -1,10 +1,10 @@
-<ng-container *ngIf="isPrivacyPage">
-  <router-outlet></router-outlet>
-</ng-container>
+<app-header></app-header>
 
-<ng-container *ngIf="!isPrivacyPage">
-  <app-header></app-header>
-
+@if (isLegalPage) {
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+} @else {
   <main>
     <app-hero></app-hero>
 
@@ -24,6 +24,6 @@
       <app-contact></app-contact>
     </section>
   </main>
+}
 
-  <app-footer></app-footer>
-</ng-container>
+<app-footer></app-footer>

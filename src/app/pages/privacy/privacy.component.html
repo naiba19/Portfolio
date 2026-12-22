@@ -1,6 +1,48 @@
-<section class="privacy-page">
-      <div class="privacy-container">
-        <h1>{{ 'privacy.title' | translate }}</h1>
-        <p class="placeholder">{{ 'privacy.placeholder' | translate }}</p>
+<section class="legal-page">
+  <div class="legal-container">
+    <div class="legal-head">
+      <h1 class="legal-title">{{ 'privacy.title' | translate }}</h1>
+      <button type="button" class="legal-back" (click)="goBack()" [attr.aria-label]="'legal.back' | translate">
+        <svg viewBox="0 0 77 54" aria-hidden="true">
+          <path d="M38.13 9 24 26.93l14.13 17.92" />
+          <path d="M76.04 26.93H24" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="legal-section">
+      <h2>{{ 'privacy.controllerTitle' | translate }}</h2>
+      <p>{{ 'privacy.controllerIntro' | translate }}</p>
+      <address>
+        {{ info.name }}<br>
+        {{ info.street }}<br>
+        {{ info.city }}<br>
+        {{ 'legal.country' | translate }}<br>
+        {{ 'legal.email' | translate }}: <a [href]="'mailto:' + info.email">{{ info.email }}</a>
+      </address>
+    </div>
+
+    <div class="legal-section">
+      <h2>{{ 'privacy.hostingTitle' | translate }}</h2>
+      <p>{{ 'privacy.hostingIntro' | translate }}</p>
+      <p><strong>{{ info.hostingProvider }}</strong></p>
+      <p>{{ 'privacy.hostingLogs' | translate }}</p>
+    </div>
+
+    @for (section of sections$ | async; track section.title) {
+      <div class="legal-section">
+        <h2>{{ section.title }}</h2>
+        @for (paragraph of section.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+        @if (section.list?.length) {
+          <ul>
+            @for (item of section.list; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        }
       </div>
-    </section>
+    }
+  </div>
+</section>

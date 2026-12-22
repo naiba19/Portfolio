@@ -79,14 +79,146 @@
   },
   "footer": {
     "copyright": "© 2026 Naiba Radshabov. Alle Rechte vorbehalten.",
-    "legal": "Rechtliche Hinweise",
+    "legal": "Impressum",
     "backToTop": "Zurück nach oben",
     "github": "GitHub",
     "email": "E-Mail",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "privacy": "Datenschutz",
+    "legalNav": "Rechtliche Informationen"
   },
   "privacy": {
     "title": "Datenschutzerklärung",
-    "placeholder": "[Datenschutzerklärung wird ergänzt]"
+    "controllerTitle": "Verantwortliche Stelle",
+    "controllerIntro": "Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:",
+    "hostingTitle": "Hosting und Server-Logfiles",
+    "hostingIntro": "Diese Website wird bei folgendem Anbieter gehostet:",
+    "hostingLogs": "Beim Besuch dieser Website erhebt der Hosting-Anbieter automatisch Informationen, die Ihr Browser übermittelt, in sogenannten Server-Logfiles: Browsertyp und -version, Betriebssystem, Referrer-URL, Hostname des zugreifenden Rechners, Uhrzeit der Anfrage und IP-Adresse. Diese Daten werden nicht mit anderen Datenquellen zusammengeführt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: Ich habe ein berechtigtes Interesse an einer technisch fehlerfreien und sicheren Website.",
+    "sections": [
+      {
+        "title": "Allgemeine Hinweise",
+        "paragraphs": [
+          "Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können. Diese Datenschutzerklärung erläutert, welche Daten auf dieser Website erhoben werden, wofür sie genutzt werden und welche Rechte Sie haben.",
+          "Diese Website verwendet keine Cookies, keine Tracking-Tools und keine Analysedienste."
+        ]
+      },
+      {
+        "title": "Kontaktformular",
+        "paragraphs": [
+          "Wenn Sie mir über das Kontaktformular eine Nachricht senden, verarbeite ich die eingegebenen Daten (Name, E-Mail-Adresse und Nachricht), um Ihre Anfrage zu beantworten. Die Daten werden mir per E-Mail zugestellt und in meinem E-Mail-Postfach bei Microsoft (Outlook.com) gespeichert.",
+          "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit einem möglichen Vertrag zusammenhängt, ansonsten Art. 6 Abs. 1 lit. f DSGVO (mein berechtigtes Interesse an der Beantwortung von Anfragen). Ich gebe Ihre Daten nicht an Dritte weiter.",
+          "Ich lösche Ihre Daten, sobald Ihre Anfrage abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten bestehen."
+        ]
+      },
+      {
+        "title": "Lokaler Speicher",
+        "paragraphs": [
+          "Diese Website speichert die von Ihnen gewählte Sprache (Englisch oder Deutsch) im lokalen Speicher (Local Storage) Ihres Browsers, damit sie beim nächsten Besuch erhalten bleibt. Dabei werden keine personenbezogenen Daten gespeichert und keine Daten an einen Server übertragen. Sie können diesen Eintrag jederzeit in Ihren Browsereinstellungen löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, da die Speicherung für eine von Ihnen gewünschte Funktion unbedingt erforderlich ist."
+        ]
+      },
+      {
+        "title": "Schriftarten",
+        "paragraphs": [
+          "Alle Schriftarten dieser Website werden lokal bereitgestellt. Es wird keine Verbindung zu externen Diensten wie Google Fonts aufgebaut."
+        ]
+      },
+      {
+        "title": "Externe Links",
+        "paragraphs": [
+          "Diese Website enthält Links zu externen Diensten wie GitHub, LinkedIn und meinen Projekt-Demos. Daten werden an diese Anbieter erst übertragen, wenn Sie einen Link anklicken. Dann gelten deren eigene Datenschutzbestimmungen."
+        ]
+      },
+      {
+        "title": "SSL- bzw. TLS-Verschlüsselung",
+        "paragraphs": [
+          "Diese Website nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://“ in der Adresszeile Ihres Browsers."
+        ]
+      },
+      {
+        "title": "Ihre Rechte",
+        "paragraphs": [
+          "Nach der DSGVO haben Sie folgende Rechte bezüglich Ihrer personenbezogenen Daten:"
+        ],
+        "list": [
+          "Recht auf Auskunft (Art. 15 DSGVO)",
+          "Recht auf Berichtigung (Art. 16 DSGVO)",
+          "Recht auf Löschung (Art. 17 DSGVO)",
+          "Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)",
+          "Recht auf Datenübertragbarkeit (Art. 20 DSGVO)",
+          "Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)",
+          "Recht, eine erteilte Einwilligung jederzeit mit Wirkung für die Zukunft zu widerrufen (Art. 7 Abs. 3 DSGVO)"
+        ]
+      },
+      {
+        "title": "Beschwerderecht bei der Aufsichtsbehörde",
+        "paragraphs": [
+          "Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Für mich zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf."
+        ]
+      },
+      {
+        "title": "Änderungen dieser Datenschutzerklärung",
+        "paragraphs": [
+          "Ich passe diese Datenschutzerklärung an, wenn sich die Website oder die rechtlichen Vorgaben ändern. Die aktuelle Fassung finden Sie immer auf dieser Seite."
+        ]
+      }
+    ]
+  },
+  "legal": {
+    "back": "Zurück",
+    "country": "Deutschland",
+    "contact": "Kontakt",
+    "email": "E-Mail"
+  },
+  "legalNotice": {
+    "title": "Impressum",
+    "imprintTitle": "Anbieter",
+    "imprintLaw": "Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)",
+    "responsible": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+    "addressAsAbove": "Anschrift wie oben",
+    "sections": [
+      {
+        "title": "Zustimmung zu den Nutzungsbedingungen",
+        "paragraphs": [
+          "Mit dem Aufruf und der Nutzung dieser Portfolio-Website erkennen Sie die folgenden Nutzungsbedingungen an. Ich behalte mir vor, diese Bedingungen jederzeit zu ändern. Bitte prüfen Sie diese Seite regelmäßig auf Aktualisierungen."
+        ]
+      },
+      {
+        "title": "Umfang und Eigentum der Website",
+        "paragraphs": [
+          "Dieses Portfolio ist im Rahmen einer Weiterbildung zur Webentwicklerin an der Developer Akademie GmbH entstanden. Es dient der Präsentation meiner Projekte und Fähigkeiten und ist nicht für die kommerzielle Nutzung bestimmt.",
+          "Das Design dieser Website ist Eigentum der Developer Akademie GmbH. Die unerlaubte Nutzung, Vervielfältigung, Veränderung, Verbreitung oder Kopie des Designs ist untersagt."
+        ]
+      },
+      {
+        "title": "Eigentumsrechte",
+        "paragraphs": [
+          "Abgesehen vom Design, das der Developer Akademie GmbH gehört, liegen alle Rechte an den Inhalten dieser Website, einschließlich Texten, Bildern und Quellcode, bei mir. Jede Verwertung außerhalb der Grenzen des Urheberrechts bedarf meiner vorherigen schriftlichen Zustimmung."
+        ]
+      },
+      {
+        "title": "Nutzung der Website",
+        "paragraphs": [
+          "Diese Website darf nur für rechtmäßige Zwecke genutzt werden. Jede Nutzung für illegale Aktivitäten oder um andere zu belästigen, zu schädigen, zu bedrohen oder einzuschüchtern, ist untersagt."
+        ]
+      },
+      {
+        "title": "Haftung für Inhalte",
+        "paragraphs": [
+          "Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen. Die Website wird ohne ausdrückliche oder stillschweigende Gewährleistung bereitgestellt."
+        ]
+      },
+      {
+        "title": "Haftung für Links",
+        "paragraphs": [
+          "Diese Website enthält Links zu externen Websites (zum Beispiel GitHub, LinkedIn und meinen Projekt-Demos). Auf deren Inhalte habe ich keinen Einfluss und übernehme dafür keine Haftung. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Sobald mir Rechtsverletzungen bekannt werden, entferne ich derartige Links umgehend."
+        ]
+      },
+      {
+        "title": "Fragen",
+        "paragraphs": [
+          "Wenn Sie Fragen zu diesem Impressum haben, kontaktieren Sie mich gerne per E-Mail."
+        ]
+      }
+    ]
   }
 }

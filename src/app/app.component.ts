@@ -9,6 +9,7 @@ import { AboutComponent } from './components/about/about.component';
 import { SkillsComponent } from './components/skills/skills.component';
 import { PortfolioComponent } from './components/projects/projects.component';
 import { ContactComponent } from './components/contact/contact.component';
+import { LEGAL_PAGE_PATHS } from './app.routes';
 
 @Component({
   selector: 'app-root',
@@ -29,23 +30,21 @@ import { ContactComponent } from './components/contact/contact.component';
 })
 export class App implements OnInit, OnDestroy {
   title = 'naiba-portfolio';
-  isPrivacyPage = false;
+  isLegalPage = false;
   private routerSubscription?: Subscription;
 
   constructor(private router: Router) {}
 
   ngOnInit(): void {
-    this.updatePrivacyPage(window.location.pathname);
     this.routerSubscription = this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
-      .subscribe(event => this.updatePrivacyPage(event.urlAfterRedirects));
+      .subscribe(event => {
+        const path = event.urlAfterRedirects.split('?')[0].split('#')[0];
+        this.isLegalPage = LEGAL_PAGE_PATHS.includes(path);
+      });
   }
 
   ngOnDestroy(): void {
     this.routerSubscription?.unsubscribe();
-  }
-
-  private updatePrivacyPage(url: string): void {
-    this.isPrivacyPage = url.split('?')[0].split('#')[0] === '/privacy';
   }
 }

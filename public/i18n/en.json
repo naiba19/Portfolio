@@ -83,10 +83,142 @@
     "backToTop": "Back to top",
     "github": "GitHub",
     "email": "Email",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "privacy": "Privacy Policy",
+    "legalNav": "Legal information"
   },
   "privacy": {
     "title": "Privacy Policy",
-    "placeholder": "[Privacy Policy to be added]"
+    "controllerTitle": "Controller",
+    "controllerIntro": "The person responsible for data processing on this website within the meaning of the General Data Protection Regulation (GDPR) is:",
+    "hostingTitle": "Hosting and server log files",
+    "hostingIntro": "This website is hosted by the following provider:",
+    "hostingLogs": "When you visit this website, the hosting provider automatically collects information that your browser transmits, in so-called server log files: browser type and version, operating system, referrer URL, host name of the accessing computer, time of the request and IP address. This data is not combined with other data sources. The legal basis is Art. 6 (1) (f) GDPR: I have a legitimate interest in a technically error-free and secure website.",
+    "sections": [
+      {
+        "title": "General information",
+        "paragraphs": [
+          "Personal data is any data that can be used to identify you personally. This privacy policy explains which data is collected on this website, what it is used for and what rights you have.",
+          "This website does not use cookies, tracking tools or analytics services."
+        ]
+      },
+      {
+        "title": "Contact form",
+        "paragraphs": [
+          "If you send me a message via the contact form, I process the data you enter (name, email address and message) in order to answer your request. The data is sent to me by email and is delivered to my email account at Microsoft (Outlook.com).",
+          "The legal basis is Art. 6 (1) (b) GDPR if your request relates to a possible contract, and otherwise Art. 6 (1) (f) GDPR (my legitimate interest in answering requests). I do not pass your data on to anyone else.",
+          "I delete your data as soon as your request has been fully dealt with, unless there are legal obligations to keep it."
+        ]
+      },
+      {
+        "title": "Local storage",
+        "paragraphs": [
+          "This website saves your chosen language (English or German) in your browser's local storage so that it is kept on your next visit. No personal data is stored and nothing is sent to a server. You can delete this entry at any time in your browser settings. The legal basis is § 25 (2) No. 2 TDDDG, because the storage is strictly necessary for a feature you have requested."
+        ]
+      },
+      {
+        "title": "Fonts",
+        "paragraphs": [
+          "All fonts on this website are hosted locally. No connection is made to external font services such as Google Fonts."
+        ]
+      },
+      {
+        "title": "External links",
+        "paragraphs": [
+          "This website contains links to external services such as GitHub, LinkedIn and my project demos. Data is only transferred to these providers when you click a link. Their own privacy policies then apply."
+        ]
+      },
+      {
+        "title": "SSL/TLS encryption",
+        "paragraphs": [
+          "For security reasons, this website uses SSL/TLS encryption. You can recognize an encrypted connection by \"https://\" in the address bar of your browser."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "paragraphs": [
+          "Under the GDPR you have the following rights regarding your personal data:"
+        ],
+        "list": [
+          "Right of access (Art. 15 GDPR)",
+          "Right to rectification (Art. 16 GDPR)",
+          "Right to erasure (Art. 17 GDPR)",
+          "Right to restriction of processing (Art. 18 GDPR)",
+          "Right to data portability (Art. 20 GDPR)",
+          "Right to object to processing (Art. 21 GDPR)",
+          "Right to withdraw your consent at any time with effect for the future (Art. 7 (3) GDPR)"
+        ]
+      },
+      {
+        "title": "Right to lodge a complaint",
+        "paragraphs": [
+          "You have the right to complain to a data protection supervisory authority. The authority responsible for me is the State Commissioner for Data Protection and Freedom of Information North Rhine-Westphalia (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf."
+        ]
+      },
+      {
+        "title": "Changes to this privacy policy",
+        "paragraphs": [
+          "I may update this privacy policy when the website or the legal requirements change. The current version is always available on this page."
+        ]
+      }
+    ]
+  },
+  "legal": {
+    "back": "Go back",
+    "country": "Germany",
+    "contact": "Contact",
+    "email": "Email"
+  },
+  "legalNotice": {
+    "title": "Legal Notice",
+    "imprintTitle": "Imprint",
+    "imprintLaw": "Information according to § 5 DDG (German Digital Services Act)",
+    "responsible": "Responsible for the content according to § 18 (2) MStV",
+    "addressAsAbove": "address as above",
+    "sections": [
+      {
+        "title": "Acceptance of terms",
+        "paragraphs": [
+          "By accessing and using this portfolio website, you acknowledge and agree to the following terms and conditions. I reserve the right to change these terms at any time. Please check this page regularly for updates."
+        ]
+      },
+      {
+        "title": "Scope and ownership of the website",
+        "paragraphs": [
+          "This portfolio was developed as part of a web development training at the Developer Akademie GmbH. It serves to present my projects and skills and is not intended for commercial use.",
+          "The design of this website is owned by the Developer Akademie GmbH. Unauthorized use, reproduction, modification, distribution or copying of the design is strictly prohibited."
+        ]
+      },
+      {
+        "title": "Proprietary rights",
+        "paragraphs": [
+          "Apart from the design owned by the Developer Akademie GmbH, I retain all rights to the content of this website, including texts, images and source code. Any use beyond what copyright law allows requires my prior written consent."
+        ]
+      },
+      {
+        "title": "Use of the website",
+        "paragraphs": [
+          "This website may only be used for lawful purposes. Any use for illegal activities, or to harass, harm, threaten or intimidate others, is prohibited."
+        ]
+      },
+      {
+        "title": "Liability for content",
+        "paragraphs": [
+          "The content of this website was created with great care. However, I cannot guarantee that it is correct, complete or up to date. The website is provided \"as is\" without any warranty, express or implied."
+        ]
+      },
+      {
+        "title": "Liability for links",
+        "paragraphs": [
+          "This website contains links to external websites (for example GitHub, LinkedIn and my project demos). I have no influence on their content and therefore accept no liability for it. The respective provider or operator is always responsible for the content of linked pages. If I become aware of any legal violations, I will remove such links immediately."
+        ]
+      },
+      {
+        "title": "Questions",
+        "paragraphs": [
+          "If you have any questions about this legal notice, please contact me by email."
+        ]
+      }
+    ]
   }
 }

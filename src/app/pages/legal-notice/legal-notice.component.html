@@ -1,0 +1,41 @@
+<section class="legal-page">
+  <div class="legal-container">
+    <div class="legal-head">
+      <h1 class="legal-title">{{ 'legalNotice.title' | translate }}</h1>
+      <button type="button" class="legal-back" (click)="goBack()" [attr.aria-label]="'legal.back' | translate">
+        <svg viewBox="0 0 77 54" aria-hidden="true">
+          <path d="M38.13 9 24 26.93l14.13 17.92" />
+          <path d="M76.04 26.93H24" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="legal-section">
+      <h2>{{ 'legalNotice.imprintTitle' | translate }}</h2>
+      <p class="legal-subline">{{ 'legalNotice.imprintLaw' | translate }}</p>
+      <address>
+        {{ info.name }}<br>
+        {{ info.street }}<br>
+        {{ info.city }}<br>
+        {{ 'legal.country' | translate }}
+      </address>
+      <p>
+        <strong>{{ 'legal.contact' | translate }}</strong><br>
+        {{ 'legal.email' | translate }}: <a [href]="'mailto:' + info.email">{{ info.email }}</a>
+      </p>
+      <p>
+        <strong>{{ 'legalNotice.responsible' | translate }}</strong><br>
+        {{ info.name }}, {{ 'legalNotice.addressAsAbove' | translate }}
+      </p>
+    </div>
+
+    @for (section of sections$ | async; track section.title) {
+      <div class="legal-section">
+        <h2>{{ section.title }}</h2>
+        @for (paragraph of section.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+    }
+  </div>
+</section>

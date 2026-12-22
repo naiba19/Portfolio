@@ -1,0 +1,138 @@
+/* ============================================================================
+   LEGAL PAGES (Legal Notice, Privacy Policy)
+   Figma: content column 1032px, title starts ~149px from top under the header
+   ============================================================================ */
+
+.legal-page {
+  background-color: var(--color-background);
+  padding: 149px 100px 120px;
+  min-height: calc(100vh - 180px);
+}
+
+.legal-container {
+  max-width: 1032px;
+  margin: 0 auto;
+}
+
+.legal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: 64px;
+}
+
+.legal-title {
+  font-family: var(--font-family-heading);
+  font-size: 78px;
+  font-weight: 800;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.legal-back {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: color 0.3s ease, transform 0.3s ease;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-primary);
+    transform: translateX(-4px);
+  }
+}
+
+.legal-section {
+  margin-bottom: 40px;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+
+  h2 {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    line-height: var(--line-height-tight);
+    margin: 0 0 16px;
+  }
+
+  p,
+  address,
+  ul {
+    margin: 0 0 12px;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  a {
+    color: var(--color-primary);
+    overflow-wrap: anywhere;
+  }
+}
+
+.legal-subline {
+  color: var(--color-text-light);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 1024px) {
+  .legal-page {
+    padding: 140px 48px 96px;
+  }
+
+  .legal-title {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .legal-page {
+    padding: 120px 24px 80px;
+  }
+
+  .legal-head {
+    margin-bottom: 40px;
+  }
+
+  .legal-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .legal-back {
+    width: 40px;
+    height: 40px;
+  }
+
+  .legal-section h2 {
+    font-size: var(--font-size-lg);
+  }
+}
