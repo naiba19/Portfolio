@@ -14,10 +14,12 @@
       <h2>{{ 'legalNotice.imprintTitle' | translate }}</h2>
       <p class="legal-subline">{{ 'legalNotice.imprintLaw' | translate }}</p>
       <address>
-        {{ info.name }}<br>
-        {{ info.street }}<br>
-        {{ info.city }}<br>
-        {{ 'legal.country' | translate }}
+        <ul>
+          <li>{{ info.name }}</li>
+          <li>{{ info.street }}</li>
+          <li>{{ info.city }}</li>
+          <li>{{ 'legal.country' | translate }}</li>
+        </ul>
       </address>
       <p>
         <strong>{{ 'legal.contact' | translate }}</strong><br>
@@ -37,5 +39,7 @@
         }
       </div>
     }
+
+    <p class="legal-updated">{{ 'legal.updated' | translate }}</p>
   </div>
 </section>
