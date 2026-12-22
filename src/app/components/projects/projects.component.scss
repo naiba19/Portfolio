@@ -110,7 +110,8 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      max-width: 440px;
+      /* room for GitHub + Live demo side by side, also while one is hovered (wider) */
+      max-width: 500px;
       transition: opacity 0.35s ease;
     }
 
@@ -161,31 +162,12 @@
 
     .project-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 12px;
       margin-top: 24px;
     }
 
-    .project-link {
-      display: inline-block;
-      min-width: 132px;
-      height: 48px;
-      border: 2px solid var(--color-text);
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-family-body);
-      font-weight: 600;
-      color: var(--color-text);
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-
-    .project-link:hover {
-      background-color: var(--color-primary);
-      border-color: var(--color-primary);
-      color: var(--color-background);
-    }
+    /* Look comes from .btn-primary (src/styles/_buttons.scss) */
 
     .project-image-container {
       position: relative;
@@ -320,6 +302,7 @@
 
       .project-content {
         grid-template-columns: 1fr;
+        row-gap: 32px;
       }
 
       .project:nth-child(even) .project-content {
