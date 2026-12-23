@@ -10,7 +10,7 @@ export class ScrollService {
     setTimeout(() => {
       const element = document.getElementById(sectionId);
       if (element) {
-        const headerHeight = 80; // Approximate header height
+        const headerHeight = 92; // Fixed header height
         const elementPosition = element.getBoundingClientRect().top + window.scrollY - headerHeight;
         
         window.scrollTo({
