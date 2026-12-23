@@ -178,3 +178,39 @@
     font-weight: 700;
   }
 }
+
+/* Figma "Privacy Policy": larger subtitles (Overpass bold 33px), 16px body
+   text, 35px between sections, about 10px between subtitle and text */
+.legal-page--privacy {
+  .legal-section {
+    margin-bottom: 35px;
+    font-size: var(--font-size-md);
+
+    h2,
+    &:first-of-type h2 {
+      font-size: 33px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+  }
+
+  .legal-head + .legal-section h2 {
+    font-size: 33px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .legal-updated {
+    margin-top: 0;
+    font-size: var(--font-size-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .legal-page--privacy {
+    .legal-section h2,
+    .legal-head + .legal-section h2 {
+      font-size: 23px;
+    }
+  }
+}
