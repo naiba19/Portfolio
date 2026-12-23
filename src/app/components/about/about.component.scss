@@ -111,7 +111,7 @@
       max-width: 553px;
       aspect-ratio: 1;
       justify-self: end;
-      transition: box-shadow 100ms ease-in;
+      transition: filter 100ms ease-in;
     }
 
     .about-image-frame::after {
@@ -121,6 +121,7 @@
       left: calc(20 / 553 * 100%);
       width: calc(533 / 553 * 100%);
       height: calc(533 / 553 * 100%);
+      box-sizing: border-box;
       border: 4px solid var(--color-text);
       opacity: 0;
       pointer-events: none;
@@ -128,8 +129,10 @@
       transition: opacity 100ms ease-in;
     }
 
+    /* Figma's shadow sits on the unfilled 553px box, so only the photo
+       and the frame line cast it: drop-shadow follows their shapes. */
     .about-image-frame:hover {
-      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(5px 5px 15px rgba(0, 0, 0, 0.15));
     }
 
     .about-image-frame:hover::after {
