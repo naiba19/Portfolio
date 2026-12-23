@@ -69,16 +69,16 @@
 .legal-section {
   margin-bottom: 24px;
   font-family: var(--font-family-body);
-  font-size: var(--font-size-md);
-  line-height: 1.25;
+  font-size: 19px;
+  line-height: 1.2;
   color: var(--color-text);
 
-  /* Figma: bold body font in the accent color, text directly below */
+  /* Figma: Overpass bold 19px in the accent color, text directly below */
   h2 {
     font-family: var(--font-family-body);
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.2;
     color: var(--color-primary);
     margin: 0;
   }
@@ -86,7 +86,7 @@
   p,
   address,
   ul {
-    margin: 0 0 18px;
+    margin: 0 0 1.2em;
     font-size: inherit;
     line-height: inherit;
   }
@@ -118,15 +118,23 @@
   }
 }
 
+/* Figma: the first heading ("Imprint") is larger: 24px ExtraBold, 16px gap below */
+.legal-head + .legal-section h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
 .legal-section .legal-subline {
   color: var(--color-text-light);
   font-size: var(--font-size-sm);
 }
 
 .legal-updated {
-  margin-top: 18px;
+  margin-top: 23px;
   font-family: var(--font-family-body);
-  font-size: var(--font-size-md);
+  font-size: 19px;
+  line-height: 1.2;
 }
 
 @media (max-width: 1024px) {
@@ -157,11 +165,13 @@
     height: 40px;
   }
 
-  .legal-section h2 {
-    font-size: var(--font-size-lg);
+  .legal-section,
+  .legal-section h2,
+  .legal-updated {
+    font-size: var(--font-size-md);
   }
 
-  .legal-section {
-    font-size: var(--font-size-sm);
+  .legal-head + .legal-section h2 {
+    font-size: var(--font-size-xl);
   }
 }

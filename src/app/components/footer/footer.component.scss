@@ -25,7 +25,7 @@
 
     .footer-logo {
       font-family: var(--font-family-heading);
-      font-size: var(--font-size-2xl);
+      font-size: 1.5rem; /* Figma: same logo as the header */
       font-weight: 800;
       color: var(--color-text-dark);
       margin: 0;
@@ -34,8 +34,9 @@
 
     .footer-copyright {
       font-family: var(--font-family-body);
-      font-size: var(--font-size-sm);
-      color: rgba(255, 255, 255, 0.7);
+      font-size: 22px; /* Figma: Overpass 22px, cream */
+      line-height: 1.2;
+      color: var(--color-background);
       margin: 0;
     }
 
@@ -100,7 +101,7 @@
     .footer-socials {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 42px; /* Figma: 40px icons, 42px apart */
       justify-content: flex-end;
       padding: 0;
     }
@@ -120,14 +121,17 @@
       justify-content: flex-end;
     }
 
+    /* Figma: "Legal notice button", padding 5px 10px */
     .footer-legal {
-      font-size: 14px;
+      font-size: 16px;
+      padding: 5px 10px;
       text-align: right;
     }
 
     .footer-socials a {
-      width: 22px;
-      height: 22px;
+      width: 40px;
+      height: 40px;
+      padding: 4px;
       color: var(--color-text-dark);
       display: inline-flex;
       align-items: center;
@@ -140,7 +144,38 @@
       fill: currentColor;
     }
 
+    /* Legal pages: the footer follows a cream page, so it gets the slanted
+       top edge from Figma (on the home page the dark contact section above
+       already has it) */
+    :host(.footer-slanted) .footer {
+      background-image: none;
+      background-color: #000;
+      clip-path: polygon(0 0, 100% 37px, 100% 100%, 0 100%);
+      padding-top: 100px;
+      padding-bottom: 40px;
+    }
+
     @media (max-width: 768px) {
+      .footer-copyright {
+        font-size: 16px;
+      }
+
+      /* line the icons and link texts up with the © text */
+      .footer-socials {
+        gap: 24px;
+        margin-left: -4px;
+      }
+
+      .footer-legal-links {
+        gap: 0 16px;
+        margin-left: -10px;
+      }
+
+      :host(.footer-slanted) .footer {
+        clip-path: polygon(0 0, 100% 20px, 100% 100%, 0 100%);
+        padding-top: 64px;
+      }
+
       .footer {
         min-height: 180px;
         padding: 48px 24px 24px;
