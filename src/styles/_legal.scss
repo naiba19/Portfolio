@@ -147,31 +147,34 @@
   }
 }
 
+/* Figma "Legal Notice mobile": back arrow on its own row above the title,
+   32px title, text stays at 19px */
 @media (max-width: 768px) {
   .legal-page {
-    padding: 120px 24px 80px;
+    padding: 104px 22px 80px;
   }
 
   .legal-head {
-    margin-bottom: 40px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 32px;
   }
 
   .legal-title {
     font-size: var(--font-size-2xl);
+    line-height: 1.2;
+    letter-spacing: 0;
   }
 
   .legal-back {
-    width: 40px;
-    height: 40px;
-  }
-
-  .legal-section,
-  .legal-section h2,
-  .legal-updated {
-    font-size: var(--font-size-md);
+    align-self: flex-end;
+    width: 52px;
+    height: 36px;
   }
 
   .legal-head + .legal-section h2 {
-    font-size: var(--font-size-xl);
+    font-size: 23px;
+    font-weight: 700;
   }
 }

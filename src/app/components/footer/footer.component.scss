@@ -1,5 +1,5 @@
 .footer {
-      background-color: #1A1A1A;
+      background-color: #000;
       background-image: url('../../../../public/background.png');
       background-size: cover;
       background-position: center bottom;
@@ -155,49 +155,80 @@
       padding-bottom: 40px;
     }
 
+    /* Email line: only in the mobile design */
+    .footer-email {
+      display: none;
+    }
+
+    /* Figma mobile footer: one centered column -
+       icons, logo, email, Legal notice */
     @media (max-width: 768px) {
-      .footer-copyright {
-        font-size: 16px;
-      }
-
-      /* line the icons and link texts up with the © text */
-      .footer-socials {
-        gap: 24px;
-        margin-left: -4px;
-      }
-
-      .footer-legal-links {
-        gap: 0 16px;
-        margin-left: -10px;
+      .footer {
+        min-height: 0;
+        padding: 48px 24px 40px;
       }
 
       :host(.footer-slanted) .footer {
-        clip-path: polygon(0 0, 100% 20px, 100% 100%, 0 100%);
-        padding-top: 64px;
-      }
-
-      .footer {
-        min-height: 180px;
-        padding: 48px 24px 24px;
+        clip-path: polygon(0 0, 100% 55px, 100% 100%, 0 100%);
+        padding-top: 68px;
       }
 
       .footer-container {
-        grid-template-columns: 1fr auto;
-        gap: var(--space-lg);
-        align-items: end;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        text-align: center;
       }
 
+      .footer-top,
       .footer-right {
-        grid-column: 1;
-        align-items: flex-start;
+        display: contents;
       }
 
-      .footer-socials,
+      .footer-socials {
+        order: 1;
+        gap: 42px;
+        justify-content: center;
+        margin-bottom: 8px;
+      }
+
+      .footer-logo {
+        order: 2;
+        margin-bottom: 8px;
+      }
+
+      .footer-email {
+        order: 3;
+        display: block;
+        font-family: var(--font-family-body);
+        font-size: 19px;
+        font-weight: 300;
+        line-height: 1;
+        letter-spacing: -0.025em;
+        color: var(--color-background);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+
+      .footer-email:hover,
+      .footer-email:focus-visible {
+        text-decoration: underline;
+      }
+
       .footer-legal-links {
-        justify-content: flex-start;
+        order: 4;
+        gap: 0 16px;
+        justify-content: center;
+      }
+
+      .footer-copyright {
+        order: 5;
+        font-size: 14px;
       }
 
       .back-to-top {
+        order: 6;
         width: 50px;
         height: 50px;
       }
