@@ -209,7 +209,12 @@
 
       .about-content {
         grid-template-columns: minmax(0, 1fr);
-        row-gap: 12px;
+        row-gap: 5px;
+      }
+
+      /* Figma leaves one empty line between the two paragraphs */
+      .about-details {
+        margin-top: 1.2em;
       }
 
       .about-intro,
@@ -229,11 +234,20 @@
         height: 32px;
       }
 
+      /* This instance keeps the desktop padding (213×68) */
       .about-talk {
-        margin-top: 80px;
+        margin-top: 75px;
+        padding: 16px 56px;
       }
 
+      .about-talk:hover:not(:disabled),
+      .about-talk:focus-visible {
+        padding: 16px 76px;
+      }
+
+      /* 349px box with a 336px photo, reaching 7px into the right padding */
       .about-image-frame {
+        width: calc(100% + 7px);
         max-width: 349px;
         justify-self: start;
       }
