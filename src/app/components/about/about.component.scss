@@ -193,33 +193,54 @@
       }
     }
 
+    /* Figma mobile (390px): 24px sides, 50px below the hero, title centred,
+       text 20px/120% 32px below it, info rows 32px icons 8px apart,
+       button 80px lower, photo box 349px, arrow 250px under the photo. */
     @media (max-width: 768px) {
       .about {
-        padding: var(--space-2xl) var(--space-md) 0;
+        padding: 50px 24px 0;
       }
 
       .about-title {
-        font-size: var(--font-size-3xl);
-        margin-bottom: var(--space-xl);
+        font-size: clamp(28px, 9.2vw, 36px);
+        text-align: center;
+        margin: 0 0 32px;
       }
 
       .about-content {
         grid-template-columns: minmax(0, 1fr);
-        row-gap: var(--space-2xl);
-      }
-
-      .about-image-frame {
-        justify-self: center;
+        row-gap: 12px;
       }
 
       .about-intro,
       .about-details,
       .about-info p {
-        font-size: var(--font-size-md);
+        font-size: 20px;
+        line-height: 120%;
+      }
+
+      .about-info {
+        gap: 8px;
+        margin-top: 32px;
+      }
+
+      .about-info-item img {
+        width: 32px;
+        height: 32px;
+      }
+
+      .about-talk {
+        margin-top: 80px;
+      }
+
+      .about-image-frame {
+        max-width: 349px;
+        justify-self: start;
       }
 
       .about-skills-arrow {
-        width: 160px;
-        height: 160px;
+        width: 250px;
+        height: 250px;
+        margin: 0 0 0 14px;
       }
     }

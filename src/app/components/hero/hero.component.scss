@@ -38,7 +38,7 @@
    "Developer" is ~8em wide, so the size follows the viewport below 1060px. */
 .hero-heading {
   font-family: var(--font-family-heading);
-  font-size: clamp(32px, calc((100vw - 24px) / 8), 128px);
+  font-size: clamp(32px, calc((100vw - 30px) / 8), 128px);
   font-weight: 800;
   line-height: 0.9375;
   letter-spacing: -0.025em;
