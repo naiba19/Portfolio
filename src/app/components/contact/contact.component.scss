@@ -68,10 +68,12 @@
   margin: 22px auto 0;
 }
 
+/* 34px: room for an error line (10px under its field) and the next
+   field's label, which sits 9px above that field's top border */
 .contact-fields {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 34px;
 }
 
 .honeypot {
@@ -83,7 +85,11 @@
   pointer-events: none;
 }
 
-/* Error text sits in the gap under its field, so showing it moves nothing */
+/* Figma "36.Name" (617×50, padding 15/25, Overpass 16px cream):
+   Default: line at the bottom (2px) -> hover: box, 4px all round ->
+   focused / filled / invalid: 2px box with the label in the top border ->
+   error: red "!" and the message 10px below -> valid: green check.
+   The error text sits in the gap under its field, so nothing moves. */
 .form-group {
   position: relative;
 }
@@ -93,9 +99,9 @@
   display: block;
   width: 100%;
   height: 50px;
-  padding: 15px 25px;
-  border: 0;
-  border-bottom: 2px solid var(--color-background);
+  padding: 15px 60px 15px 25px;
+  border: 0 solid var(--color-background);
+  border-bottom-width: 2px;
   border-radius: 0;
   background: transparent;
   font-family: var(--font-family-body);
@@ -103,22 +109,49 @@
   line-height: 120%;
   color: var(--color-background);
   caret-color: var(--color-background);
-  transition: border-color 100ms ease-in;
+  transition: border-width 100ms ease-in-out;
 }
 
+/* The label stands in for the placeholder */
 .form-input::placeholder {
-  color: var(--color-background);
-  opacity: 1;
+  color: transparent;
 }
 
 .form-input:focus {
   outline: none;
-  border-bottom-color: var(--color-primary);
 }
 
-.form-input:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+.form-group:hover .form-input {
+  border-width: 4px;
+}
+
+.form-input:focus,
+.form-input:not(:placeholder-shown),
+.form-group.invalid .form-input,
+.form-group:hover .form-input:focus {
+  border-width: 2px;
+}
+
+.form-label {
+  position: absolute;
+  top: 15px;
+  left: 25px;
+  padding: 0;
+  background: #000;
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 120%;
+  color: var(--color-background);
+  pointer-events: none;
+  transition: top 100ms ease-out, left 100ms ease-out;
+}
+
+/* Label moved into the top border (Figma: 9px above, 19px from the left) */
+.form-input:focus + .form-label,
+.form-input:not(:placeholder-shown) + .form-label,
+.form-group.invalid .form-label {
+  top: -9px;
+  left: 19px;
 }
 
 .form-textarea {
@@ -137,19 +170,48 @@
   transition: background-color 9999s ease-in-out 0s;
 }
 
-.form-group.invalid .form-input {
-  border-bottom-color: #ff6b6b;
+/* 25px status icon, 25px from the right, centred in the 50px field */
+.field-icon {
+  position: absolute;
+  top: 12.5px;
+  right: 25px;
+  width: 25px;
+  height: 25px;
+  background: center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
 }
 
+.form-group.invalid .field-icon {
+  background-image: url('../../../../public/icons/input-error.svg');
+  opacity: 1;
+}
+
+/* Figma "done" (37. Email / 38. Message text box): thinner 1px box */
+.form-group.valid .form-input:not(:focus) {
+  border-width: 1px;
+}
+
+/* Message box: the icon stays at the top right (15px down) */
+.form-textarea ~ .field-icon {
+  top: 15px;
+}
+
+.form-group.valid .field-icon {
+  background-image: url('../../../../public/icons/input-done.svg');
+  opacity: 1;
+}
+
+/* Overpass 12px/120%, red, 10px under the field */
 .error-state {
   position: absolute;
-  top: calc(100% + 1px);
-  left: 25px;
+  top: calc(100% + 10px);
+  left: 0;
   margin: 0;
   font-family: var(--font-family-body);
   font-size: 12px;
-  line-height: 14px;
-  color: #ff6b6b;
+  line-height: 120%;
+  color: #e61c40;
 }
 
 /* Checkbox row 24px + 8px + one reserved error line (52px in Figma) */
@@ -157,7 +219,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 34px; /* room for the message error */
 }
 
 .checkbox-group {
@@ -166,19 +228,28 @@
   gap: 8px;
 }
 
+/* Figma "39. Check button" (24×24, all instant): 18px outlined box 3px in
+   -> hover: filled circle in the highlight colour behind it -> checked: the
+   box with a check -> checked hover: circle again */
 .checkbox-group input {
   appearance: none;
   flex: 0 0 24px;
   width: 24px;
   height: 24px;
   margin: 0;
-  border: 2px solid var(--color-background);
-  background: transparent center / 16px no-repeat;
+  border: 0;
+  border-radius: 50%;
+  background: transparent center / 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1' y='1' width='16' height='16' fill='none' stroke='%23fffcf3' stroke-width='2'/%3E%3C/svg%3E");
   cursor: pointer;
 }
 
 .checkbox-group input:checked {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23fffcf3' stroke-width='2.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1' y='1' width='16' height='16' fill='none' stroke='%23fffcf3' stroke-width='2'/%3E%3Cpath d='M4.5 9.2l3 3 6-6.4' fill='none' stroke='%23fffcf3' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.checkbox-group input:hover,
+.checkbox-group:hover input {
+  background-color: var(--color-primary);
 }
 
 .checkbox-group input:focus-visible {
@@ -194,14 +265,30 @@
   cursor: pointer;
 }
 
+/* Figma "40.Text button": Overpass 14px in the highlight colour, bold on
+   hover (instant). A hidden bold copy keeps the width, so nothing shifts. */
 .privacy-link {
+  display: inline-grid;
   color: var(--color-primary);
   text-decoration: none;
 }
 
+.privacy-link::after {
+  content: attr(data-text);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+  user-select: none;
+}
+
+/* Figma "41. Privacy policy check mark": hovering the whole row also
+   makes the link bold (with the circle behind the checkbox) */
+.checkbox-group:hover .privacy-link,
 .privacy-link:hover,
 .privacy-link:focus-visible {
-  text-decoration: underline;
+  font-weight: 700;
+  outline: none;
 }
 
 .privacy-error {
@@ -211,7 +298,7 @@
   font-family: var(--font-family-body);
   font-size: 12px;
   line-height: 20px;
-  color: #ff6b6b;
+  color: #e61c40;
 }
 
 /* Look comes from .btn-secondary; Figma's disabled state is grey #BBBBBB at 50% */
@@ -236,7 +323,7 @@
 }
 
 .form-feedback.is-error {
-  color: #ff6b6b;
+  color: #e61c40;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -285,21 +372,29 @@
   }
 
   .contact-fields {
-    gap: 28px;
+    gap: 34px;
   }
 
   .form-input {
     height: 40px;
-    padding: 10px 25px;
+    padding: 10px 60px 10px 25px;
+  }
+
+  .form-label {
+    top: 10px;
+  }
+
+  .field-icon {
+    top: 7.5px;
   }
 
   .form-textarea {
     height: 202px;
   }
 
-  /* Figma has 12px; 20px leaves room for the message error */
+  /* Figma has 12px; 34px leaves room for the message error */
   .privacy-block {
-    margin-top: 20px;
+    margin-top: 34px;
   }
 
   .checkbox-group {

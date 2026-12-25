@@ -6,44 +6,55 @@
 
     <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
       <div class="contact-fields">
-        <div class="form-group" [class.invalid]="showError('name')">
+        <!-- Figma "36.Name": label moves into the top border when focused,
+             filled or invalid; red "!" on errors, green check when valid -->
+        <div class="form-group" [class.invalid]="showError('name')" [class.valid]="isValid('name')">
           <input
+            id="contact-name"
             type="text"
-            [placeholder]="'contact.placeholder.name' | translate"
-            [attr.aria-label]="'contact.placeholder.name' | translate"
+            placeholder=" "
             formControlName="name"
             class="form-input"
             autocomplete="name"
+            [attr.aria-invalid]="showError('name')"
             (blur)="markAsTouched('name')"
           />
+          <label class="form-label" for="contact-name">{{ 'contact.placeholder.name' | translate }}</label>
+          <span class="field-icon" aria-hidden="true"></span>
           @if (showError('name')) {
             <p class="error-state" role="alert">{{ 'contact.error.name' | translate }}</p>
           }
         </div>
 
-        <div class="form-group" [class.invalid]="showError('email')">
+        <div class="form-group" [class.invalid]="showError('email')" [class.valid]="isValid('email')">
           <input
+            id="contact-email"
             type="email"
-            [placeholder]="'contact.placeholder.email' | translate"
-            [attr.aria-label]="'contact.placeholder.email' | translate"
+            placeholder=" "
             formControlName="email"
             class="form-input"
             autocomplete="email"
+            [attr.aria-invalid]="showError('email')"
             (blur)="markAsTouched('email')"
           />
+          <label class="form-label" for="contact-email">{{ 'contact.placeholder.email' | translate }}</label>
+          <span class="field-icon" aria-hidden="true"></span>
           @if (showError('email')) {
             <p class="error-state" role="alert">{{ 'contact.error.email' | translate }}</p>
           }
         </div>
 
-        <div class="form-group" [class.invalid]="showError('message')">
+        <div class="form-group" [class.invalid]="showError('message')" [class.valid]="isValid('message')">
           <textarea
-            [placeholder]="'contact.placeholder.message' | translate"
-            [attr.aria-label]="'contact.placeholder.message' | translate"
+            id="contact-message"
+            placeholder=" "
             formControlName="message"
             class="form-input form-textarea"
+            [attr.aria-invalid]="showError('message')"
             (blur)="markAsTouched('message')"
           ></textarea>
+          <label class="form-label" for="contact-message">{{ 'contact.placeholder.message' | translate }}</label>
+          <span class="field-icon" aria-hidden="true"></span>
           @if (showError('message')) {
             <p class="error-state" role="alert">{{ 'contact.error.message' | translate }}</p>
           }
@@ -70,7 +81,7 @@
           />
           <label for="privacy">
             {{ 'contact.privacy.accept' | translate }}
-            <a href="./#/privacy" target="_blank" rel="noopener noreferrer" class="privacy-link">{{ 'contact.privacy.policy' | translate }}</a>
+            <a href="./#/privacy" target="_blank" rel="noopener noreferrer" class="privacy-link" [attr.data-text]="'contact.privacy.policy' | translate">{{ 'contact.privacy.policy' | translate }}</a>
             {{ 'contact.privacy.acceptEnd' | translate }}
           </label>
         </div>

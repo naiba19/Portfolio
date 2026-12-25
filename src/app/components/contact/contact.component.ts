@@ -45,6 +45,12 @@ export class ContactComponent {
     return !!field && field.invalid && field.touched;
   }
 
+  /** Figma "done" state: the field has a valid value the user typed. */
+  isValid(fieldName: string): boolean {
+    const field = this.contactForm.get(fieldName);
+    return !!field && field.valid && field.dirty;
+  }
+
   markAsTouched(fieldName: string): void {
     const field = this.contactForm.get(fieldName);
     if (field) {
