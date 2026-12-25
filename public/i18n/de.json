@@ -39,7 +39,8 @@
   },
   "skills": {
     "title": "Meine Fähigkeiten",
-    "message": "Fehlende Fähigkeit? Ich lerne gerne neue Technologien!",
+    "question": "Fehlende Fähigkeit?",
+    "ready": "Ich lerne gerne neue Technologien!",
     "contact": "Kontaktiere mich",
     "scrollToPortfolio": "Zum Portfolio scrollen"
   },

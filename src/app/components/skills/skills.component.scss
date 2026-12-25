@@ -14,22 +14,30 @@
 .skills-title {
   position: absolute;
   z-index: 2;
-  top: -38px;
+  /* Figma: 78px title in a 10px-padded cream box (98px), 54px above the frame,
+     so its middle is 5px above the frame top. Centred there at any size. */
+  top: -5px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   margin: 0;
-  padding: 0 18px 4px;
+  padding: 10px;
   background: var(--color-background);
   color: var(--color-text);
+  --title-size: 78px;
   font-family: var(--font-family-heading);
-  font-size: 78px;
+  font-size: var(--title-size);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   text-align: center;
   animation: skills-title-color 4s ease-in-out infinite;
   will-change: color;
+}
+
+/* "Meine Fähigkeiten" is about 14.5em wide: shrink it to fit the frame */
+.skills-title--long {
+  font-size: min(var(--title-size), calc((100vw - 64px) / 15.5));
 }
 
 @keyframes skills-title-color {
@@ -46,7 +54,8 @@
   align-items: center;
   border: 4px solid var(--color-text);
   background: var(--color-background);
-  padding: 112px 64px 76px;
+  /* Figma: grid 120px below the frame top, message ends 119px above its bottom (4px border inside) */
+  padding: 116px 64px 115px;
 }
 
 .skills-grid {
@@ -55,7 +64,7 @@
   display: grid;
   grid-template-columns: repeat(5, 100px);
   column-gap: 128px;
-  row-gap: 48px;
+  row-gap: 72px;
   justify-content: center;
 }
 
@@ -133,49 +142,56 @@
 
 .skills-message {
   width: 100%;
-  min-height: 58px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
   margin-top: auto;
   white-space: nowrap;
   font-family: var(--font-family-body);
-  font-size: 16px;
-  line-height: 20px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 120%;
+  color: var(--color-text);
+}
+
+/* Figma: the three texts sit in one row, 15px apart, level with the icon's bottom */
+.skills-message-text {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  padding-bottom: 6px;
 }
 
 .skills-message p {
   margin: 0;
+  font-size: inherit;
+  line-height: inherit;
 }
 
+/* The SVG already draws the ring (100×75) */
 .education-icon {
-  width: 58px;
-  height: 58px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 58px;
-  border: 3px solid var(--color-text);
-  border-radius: 50%;
+  width: 100px;
+  height: 75px;
+  flex: 0 0 auto;
 }
 
 .education-icon img {
-  width: 43px;
-  height: 43px;
-  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
+/* Figma's green link uses the site accent */
 .contact-link {
-  color: #2ec4b6;
-  font-weight: 700;
+  color: var(--color-primary);
   text-decoration: none;
-  border-bottom: 2px solid #2ec4b6;
-  line-height: 18px;
 }
 
-.contact-link:hover {
-  color: #159c91;
-  border-bottom-color: #159c91;
+.contact-link:hover,
+.contact-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .skills-arrow-container {
@@ -186,9 +202,10 @@
 
 .skills-portfolio-arrow {
   display: block;
-  width: 200px;
-  height: 300px;
-   margin: 20px;
+  /* Figma: 235px arrow 22px below the frame, in a 300px-tall row */
+  width: 235px;
+  height: 235px;
+  margin: 22px 0 43px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -224,8 +241,8 @@
   }
 
   .skills-title {
-    top: -34px;
-    font-size: 56px;
+    top: 2px;
+    --title-size: 56px;
   }
 
   .skills-frame {
@@ -243,40 +260,77 @@
   }
 }
 
-@media (max-width: 760px) {
+/* Figma mobile (390px): frame 342px, 3 columns of 86px 25px apart,
+   icons 60px, message = icon + three 20px lines, arrow 250px under the frame */
+@media (max-width: 768px) {
   .skills {
-    padding: 52px 16px 0;
+    padding: 30px 24px 0;
   }
 
   .skills-title {
-    top: -24px;
-    font-size: 40px;
-    padding-inline: 12px;
+    top: 2px;
+    min-width: min(280px, calc(100% - 40px));
+    --title-size: 36px;
   }
 
   .skills-frame {
-    padding: 58px 16px 36px;
+    padding: 59px 0 44px;
   }
 
   .skills-grid {
-    grid-template-columns: repeat(2, 100px);
-    column-gap: 36px;
-    row-gap: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 307px;
+    column-gap: min(25px, calc((100% - 258px) / 2));
+    row-gap: 32px;
+  }
+
+  .skill-item {
+    width: 86px;
+  }
+
+  .skill-icon-wrap {
+    width: 80px;
+    height: 60px;
+  }
+
+  .skill-icon {
+    width: 80px;
+    height: 83px;
   }
 
   .skills-message {
-    min-height: 0;
-    flex-wrap: wrap;
-    row-gap: 6px;
-    column-gap: 8px;
-    margin-top: 36px;
+    align-items: center;
+    gap: 8px;
+    margin-top: 42px;
+    padding: 0 4px;
     white-space: normal;
-    text-align: center;
+    font-size: 20px;
+  }
+
+  .skills-message-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-bottom: 0;
   }
 
   .education-icon {
-    width: 52px;
-    height: 52px;
-    flex-basis: 52px;
+    width: 60px;
+    height: 60px;
+    overflow: hidden;
+  }
+
+  .education-icon img {
+    width: 80px;
+    height: 60px;
+    margin-left: -10px;
+  }
+
+  .skills-portfolio-arrow {
+    width: 250px;
+    height: 250px;
+    margin: 0 0 0 41px;
   }
 }

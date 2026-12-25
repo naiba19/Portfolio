@@ -1,6 +1,7 @@
 <section class="skills">
   <div class="skills-container">
-    <h2 class="skills-title">{{ 'skills.title' | translate }}</h2>
+    @let title = 'skills.title' | translate;
+    <h2 class="skills-title" [class.skills-title--long]="title.length > 12">{{ title }}</h2>
 
     <div class="skills-frame">
       <div class="skills-grid">
@@ -22,11 +23,11 @@
         <div class="education-icon" aria-hidden="true">
           <img src="./skills/growth_mindset.svg" alt="">
         </div>
-        <p>Don't see the skill you need?</p>
-        <a href="mailto:naiba.radshabov@outlook.de" class="contact-link">
-          {{ 'skills.contact' | translate }}
-        </a>
-        <p>I'm always ready to learn!</p>
+        <div class="skills-message-text">
+          <p>{{ 'skills.question' | translate }}</p>
+          <a href="mailto:naiba.radshabov@outlook.de" class="contact-link">{{ 'skills.contact' | translate }}</a>
+          <p>{{ 'skills.ready' | translate }}</p>
+        </div>
       </div>
     </div>
   </div>

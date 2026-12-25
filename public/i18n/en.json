@@ -39,7 +39,8 @@
   },
   "skills": {
     "title": "My skills",
-    "message": "Don't see the skill you need? I'm always ready to learn!",
+    "question": "Don't see the skill you need?",
+    "ready": "I'm always ready to learn!",
     "contact": "Contact me",
     "scrollToPortfolio": "Scroll to Portfolio section"
   },
