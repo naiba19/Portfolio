@@ -165,6 +165,16 @@
     max-width: 346px;
     margin-bottom: 55px;
     font-size: 20px;
+    text-align: left;
+  }
+
+  /* Figma mobile: name Syne SemiBold, role in Overpass Mono */
+  .reference-name {
+    font-weight: 600;
+  }
+
+  .reference-role {
+    font-family: 'Overpass Mono', var(--font-family-body);
   }
 
   .references-cards {
