@@ -23,13 +23,14 @@
       gap: 8px;
     }
 
+    /* Same "Naiba_logo.svg" as the header, in cream */
     .footer-logo {
-      font-family: var(--font-family-heading);
-      font-size: 1.5rem; /* Figma: same logo as the header */
-      font-weight: 800;
-      color: var(--color-text-dark);
-      margin: 0;
-      letter-spacing: -0.05em;
+      display: block;
+      width: 91px;
+      height: 32px;
+      background-color: var(--color-background);
+      mask: url('../../../../public/Naiba_logo.svg') center / contain no-repeat;
+      -webkit-mask: url('../../../../public/Naiba_logo.svg') center / contain no-repeat;
     }
 
     .footer-copyright {

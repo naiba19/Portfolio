@@ -51,8 +51,20 @@
       padding: 0;
     }
 
-    .logo-text:hover {
+    .logo-text:hover,
+    .logo-text:focus-visible {
       color: var(--color-primary);
+    }
+
+    /* "Naiba_logo.svg" used as a mask, so it takes the text colour
+       (black, blue on hover). 218×77 wordmark at 32px high. */
+    .logo-mark {
+      display: block;
+      width: 91px;
+      height: 32px;
+      background-color: currentColor;
+      mask: url('../../../../public/Naiba_logo.svg') center / contain no-repeat;
+      -webkit-mask: url('../../../../public/Naiba_logo.svg') center / contain no-repeat;
     }
 
     /* Figma: 50px between language toggle and burger */
