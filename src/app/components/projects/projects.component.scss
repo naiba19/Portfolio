@@ -2,7 +2,8 @@
       background-color: var(--color-background);
       background-image: radial-gradient(circle, rgba(240, 219, 199, 0.45) 0.75px, transparent 1px);
       background-size: 64px 64px;
-      padding: 96px 100px 96px;
+      /* Figma: the section starts right where the skills arrow row ends */
+      padding: 0 100px 96px;
     }
 
     .portfolio-container {
@@ -15,7 +16,7 @@
       width: 538px;
       height: 78px;
       max-width: 100%;
-      margin: 0 auto 16px;
+      margin: 0 auto 35px;
       font-size: 78px;
       font-weight: 800;
       line-height: 100%;
@@ -35,26 +36,27 @@
 
     .portfolio-intro {
       font-family: var(--font-family-body);
-      width: 520px;
+      width: 525px;
       max-width: 100%;
-      min-height: 52px;
-      margin: 0 auto 96px;
-      font-size: 18px;
+      margin: 0 auto 118px;
+      font-size: 22px;
       color: var(--color-text);
-      line-height: 26px;
+      line-height: 120%;
       text-align: center;
     }
 
     .projects-list {
       display: flex;
       flex-direction: column;
-      gap: 96px;
+      gap: 70px;
     }
 
+    /* Figma: each project row is 460px tall, rows 70px apart */
     .project {
       display: grid;
       grid-template-columns: 1fr;
       align-items: center;
+      min-height: 460px;
     }
 
     .project.even {
@@ -68,8 +70,9 @@
 
     .project-number {
       font-family: var(--font-family-heading);
-      font-size: 40px;
-      font-weight: 800;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 120%;
       color: var(--color-text);
       text-align: left;
       margin: 0 0 32px;
@@ -77,8 +80,8 @@
 
     .project-content {
       display: grid;
-      grid-template-columns: 42% 58%;
-      column-gap: 32px;
+      grid-template-columns: minmax(380px, 1fr) minmax(0, 620px);
+      column-gap: 48px;
       align-items: center;
     }
 
@@ -93,7 +96,7 @@
     }
 
     .project:nth-child(even) .project-content {
-      grid-template-columns: 58% 42%;
+      grid-template-columns: minmax(0, 620px) minmax(380px, 1fr);
     }
 
     .project:nth-child(even) .project-image-container {
@@ -179,11 +182,10 @@
 
     .image-frame {
       border: 3px solid var(--color-text);
+      /* Figma photo: 620×393, cropped */
       width: 100%;
-      aspect-ratio: auto;
-      height: auto;
-      min-height: 280px;
-      overflow: visible;
+      aspect-ratio: 620 / 393;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -192,9 +194,9 @@
 
     .image-frame img {
       width: 100%;
-      height: auto;
-      object-fit: contain;
-      object-position: center;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
       filter: grayscale(100%);
       transition: filter 0.35s ease;
     }
@@ -241,6 +243,15 @@
     }
 
     @media (max-width: 1024px) {
+      .portfolio {
+        padding: 0 48px 80px;
+      }
+
+      .project-content,
+      .project:nth-child(even) .project-content {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+
       .portfolio-title {
         width: 100%;
         height: auto;
@@ -256,39 +267,35 @@
         font-size: var(--font-size-2xl);
       }
 
-      .image-frame {
-        width: 100%;
-        height: auto;
-        min-height: 220px;
-      }
     }
 
     @media (max-width: 768px) {
+      /* Figma mobile (390px): 24px sides, title 36px, intro 20px left-aligned,
+         number 23px, photo 316×200, projects 40px apart */
       .portfolio {
-        padding: var(--space-2xl) var(--space-md);
+        padding: 0 24px 64px;
       }
 
       .portfolio-title {
         height: auto;
-        font-size: clamp(3.25rem, 16vw, 4.875rem);
-        margin-bottom: 12px;
+        font-size: 36px;
+        margin-bottom: 44px;
       }
 
       .portfolio-intro {
         width: 100%;
-        min-height: 0;
-        margin-bottom: 48px;
-        font-size: 16px;
-        line-height: 24px;
+        margin-bottom: 62px;
+        font-size: 20px;
+        text-align: left;
       }
 
       .projects-list {
-        gap: var(--space-2xl);
+        gap: 40px;
       }
 
       .project {
+        min-height: 0;
         grid-template-columns: 1fr;
-        gap: var(--space-lg);
       }
 
       .project.even {
@@ -318,16 +325,24 @@
       }
 
       .project-number {
-        font-size: var(--font-size-lg);
+        font-size: 23px;
+        margin-bottom: 16px;
       }
 
       .project-name {
         font-size: var(--font-size-xl);
       }
 
+      .project-image-container {
+        align-items: flex-start;
+      }
+
+      .project:nth-child(even) .project-image-container {
+        align-items: flex-end;
+      }
+
       .image-frame {
-        width: 100%;
-        height: auto;
-        min-height: 220px;
+        width: min(316px, 100%);
+        aspect-ratio: 316 / 200;
       }
     }
