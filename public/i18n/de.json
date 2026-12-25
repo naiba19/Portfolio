@@ -76,14 +76,16 @@
     "button": "Nachricht senden",
     "sending": "Wird gesendet...",
     "privacy": {
-      "accept": "Ich habe die gelesen und akzeptiere die Verarbeitung meiner Daten wie beschrieben.",
-      "policy": "Datenschutzrichtlinie"
+      "accept": "Ich habe die",
+      "policy": "Datenschutzerklärung",
+      "acceptEnd": "gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu."
     },
     "error": {
       "name": "Bitte gib deinen Namen ein",
       "email": "Bitte gib eine gültige E-Mail-Adresse ein",
       "message": "Bitte gib eine Nachricht ein",
-      "submit": "Nachricht konnte nicht gesendet werden. Bitte versuche es erneut."
+      "submit": "Nachricht konnte nicht gesendet werden. Bitte versuche es erneut.",
+      "privacy": "Bitte akzeptiere die Datenschutzerklärung."
     },
     "success": "Danke für deine Nachricht! Ich werde mich bald bei dir melden."
   },

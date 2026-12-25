@@ -1,90 +1,102 @@
 <section class="contact dark-section">
-      <img class="contact-arrow" src="./arrows/right.svg" alt="" aria-hidden="true">
-      <div class="contact-container">
-        <div class="contact-header">
-          <h2 class="contact-title">{{ 'contact.title' | translate }}</h2>
-          <p class="contact-project-title">{{ 'contact.projectTitle' | translate }}</p>
-          <p class="contact-subtitle">{{ 'contact.subtitle' | translate }}</p>
+  <div class="contact-container">
+    <h2 class="contact-title">{{ 'contact.title' | translate }}</h2>
+    <p class="contact-project-title">{{ 'contact.projectTitle' | translate }}</p>
+    <p class="contact-subtitle">{{ 'contact.subtitle' | translate }}</p>
+
+    <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="contact-fields">
+        <div class="form-group" [class.invalid]="showError('name')">
+          <input
+            type="text"
+            [placeholder]="'contact.placeholder.name' | translate"
+            [attr.aria-label]="'contact.placeholder.name' | translate"
+            formControlName="name"
+            class="form-input"
+            autocomplete="name"
+            (blur)="markAsTouched('name')"
+          />
+          @if (showError('name')) {
+            <p class="error-state" role="alert">{{ 'contact.error.name' | translate }}</p>
+          }
         </div>
 
-        <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
-          <div class="form-group">
-            <input 
-              type="text" 
-              [placeholder]="'contact.placeholder.name' | translate"
-              formControlName="name"
-              class="form-input"
-              (blur)="markAsTouched('name')"
-            />
-            <div *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched" class="error-state">
-              {{ 'contact.error.name' | translate }}
-            </div>
-          </div>
+        <div class="form-group" [class.invalid]="showError('email')">
+          <input
+            type="email"
+            [placeholder]="'contact.placeholder.email' | translate"
+            [attr.aria-label]="'contact.placeholder.email' | translate"
+            formControlName="email"
+            class="form-input"
+            autocomplete="email"
+            (blur)="markAsTouched('email')"
+          />
+          @if (showError('email')) {
+            <p class="error-state" role="alert">{{ 'contact.error.email' | translate }}</p>
+          }
+        </div>
 
-          <div class="form-group">
-            <input 
-              type="email" 
-              [placeholder]="'contact.placeholder.email' | translate"
-              formControlName="email"
-              class="form-input"
-              (blur)="markAsTouched('email')"
-            />
-            <div *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched" class="error-state">
-              {{ 'contact.error.email' | translate }}
-            </div>
-          </div>
+        <div class="form-group" [class.invalid]="showError('message')">
+          <textarea
+            [placeholder]="'contact.placeholder.message' | translate"
+            [attr.aria-label]="'contact.placeholder.message' | translate"
+            formControlName="message"
+            class="form-input form-textarea"
+            (blur)="markAsTouched('message')"
+          ></textarea>
+          @if (showError('message')) {
+            <p class="error-state" role="alert">{{ 'contact.error.message' | translate }}</p>
+          }
+        </div>
 
-          <div class="form-group">
-            <textarea 
-              [placeholder]="'contact.placeholder.message' | translate"
-              formControlName="message"
-              class="form-input form-textarea"
-              (blur)="markAsTouched('message')"
-            ></textarea>
-            <div *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched" class="error-state">
-              {{ 'contact.error.message' | translate }}
-            </div>
-
-            <input
-              type="text"
-              name="website"
-              formControlName="website"
-              class="honeypot"
-              tabindex="-1"
-              autocomplete="off"
-              aria-hidden="true"
-            >
-          </div>
-
-          <div class="form-group checkbox-group">
-            <input 
-              type="checkbox" 
-              id="privacy"
-              formControlName="privacyConsent"
-              (blur)="markAsTouched('privacyConsent')"
-            />
-            <label for="privacy">
-              {{ 'contact.privacy.accept' | translate }}
-              <a href="./#/privacy" target="_blank" rel="noopener noreferrer" class="privacy-link">
-                {{ 'contact.privacy.policy' | translate }}
-              </a>
-            </label>
-          </div>
-
-          <button 
-            type="submit" 
-            class="contact-button btn-secondary"
-            [disabled]="!contactForm.valid || isSubmitting"
-          >
-            {{ submitButtonText }}
-          </button>
-
-          <div *ngIf="submitSuccess" class="success-message">
-            {{ 'contact.success' | translate }}
-          </div>
-          <div *ngIf="submitError" class="error-state submit-error">
-            {{ 'contact.error.submit' | translate }}
-          </div>
-        </form>
+        <input
+          type="text"
+          name="website"
+          formControlName="website"
+          class="honeypot"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        >
       </div>
-    </section>
+
+      <div class="privacy-block">
+        <div class="checkbox-group">
+          <input
+            type="checkbox"
+            id="privacy"
+            formControlName="privacyConsent"
+            (blur)="markAsTouched('privacyConsent')"
+          />
+          <label for="privacy">
+            {{ 'contact.privacy.accept' | translate }}
+            <a href="./#/privacy" target="_blank" rel="noopener noreferrer" class="privacy-link">{{ 'contact.privacy.policy' | translate }}</a>
+            {{ 'contact.privacy.acceptEnd' | translate }}
+          </label>
+        </div>
+        <!-- Space for the message is always kept, so nothing moves -->
+        <p class="privacy-error" role="alert">
+          @if (showError('privacyConsent')) {
+            {{ 'contact.error.privacy' | translate }}
+          }
+        </p>
+      </div>
+
+      <button
+        type="submit"
+        class="contact-button btn-secondary"
+        [disabled]="!contactForm.valid || isSubmitting"
+      >
+        {{ submitButtonText }}
+      </button>
+
+      <p class="form-feedback" role="status" aria-live="polite" [class.is-error]="submitError">
+        @if (submitSuccess) {
+          {{ 'contact.success' | translate }}
+        } @else if (submitError) {
+          {{ 'contact.error.submit' | translate }}
+        }
+      </p>
+    </form>
+  </div>
+</section>

@@ -2,8 +2,10 @@
    cards 40px below the intro: 397px wide, min 344px tall, 24px apart, 4px border,
    padding 24/16. Arrow 235px at the right, in a 300px-tall row. */
 .references {
+  /* Above the contact block, whose slanted top runs under the arrow row */
+  position: relative;
+  z-index: 1;
   padding: 24px 100px 0;
-  background-color: var(--color-background);
 }
 
 .references-title {

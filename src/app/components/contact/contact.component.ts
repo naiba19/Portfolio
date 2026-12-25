@@ -39,6 +39,12 @@ export class ContactComponent {
     });
   }
 
+  /** Errors show only after the field was left (on blur), never while typing */
+  showError(fieldName: string): boolean {
+    const field = this.contactForm.get(fieldName);
+    return !!field && field.invalid && field.touched;
+  }
+
   markAsTouched(fieldName: string): void {
     const field = this.contactForm.get(fieldName);
     if (field) {
