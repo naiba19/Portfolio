@@ -257,7 +257,7 @@
 }
 
 /* Figma mobile (390px): slant from 0 to 49px, title 53px down, everything
-   left-aligned at 25px, project title 32px, subtitle 20px, fields 40px tall
+   25px sides, title 45px left, project title 32px and subtitle 20px centred, fields 40px tall
    28px apart, form 340px wide */
 @media (max-width: 768px) {
   .contact {
@@ -267,18 +267,16 @@
   }
 
   .contact-title {
-    font-size: 42px;
+    font-size: 45px;
   }
 
   .contact-project-title {
     margin-top: 39px;
-    text-align: left;
   }
 
   .contact-subtitle {
     margin-top: 19px;
     font-size: 20px;
-    text-align: left;
   }
 
   .contact-form {
