@@ -12,7 +12,7 @@
       position: fixed;
       left: 0;
       right: 0;
-      background-color: #ffffff;
+      background-color: var(--color-background);
     }
 
     .header.menu-open .header-container {
@@ -106,116 +106,185 @@
       height: 32px;
     }
 
+    /* Figma "12. burger menu S3": burger -> X and back in three 50ms
+       ease-out steps. Opening: the middle line shrinks away, then the
+       outer lines turn into the X; closing runs the other way round. */
     .hamburger-line {
       width: 40px;
       height: 4px;
       background-color: var(--color-text);
-      transition: transform 0.3s ease, opacity 0.3s ease;
       transform-origin: center;
+      transition: transform 100ms ease-out, opacity 50ms ease-out;
+    }
+
+    .line1,
+    .line3 {
+      transition-delay: 0ms;
+    }
+
+    .line2 {
+      transition-duration: 50ms;
+      transition-delay: 100ms;
     }
 
     .hamburger-menu.open .line1 {
       transform: translateY(14px) rotate(45deg);
+      transition-delay: 50ms;
     }
 
     .hamburger-menu.open .line2 {
+      transform: scaleX(0);
       opacity: 0;
+      transition-delay: 0ms;
     }
 
     .hamburger-menu.open .line3 {
       transform: translateY(-14px) rotate(-45deg);
+      transition-delay: 50ms;
     }
 
-    /* Menu Overlay */
+    /* ========================================================================
+       MENU OVERLAY (Figma "14. Header and menu", state "click")
+       Cream page, links right under the header, black slanted block at the
+       bottom with "Say Hi!", email and icons.
+       Open (transition1 -> click): links and black block slide up 250px,
+       40ms ease out. Close (transition out -> default): they slide back
+       down while the menu fades, 150ms ease out.
+       ======================================================================== */
     .menu-overlay {
       position: fixed;
       top: 92px;
       left: 0;
       width: 100%;
       height: calc(100vh - 92px);
-      background-color: #ffffff;
+      background-color: var(--color-background);
       z-index: 99;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      transition: opacity 150ms ease-out, visibility 0s linear 150ms;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     .menu-overlay.open {
       opacity: 1;
       visibility: visible;
+      transition: opacity 40ms ease-out 10ms, visibility 0s;
     }
 
+    .menu-content,
+    .menu-footer {
+      transform: translateY(250px);
+      transition: transform 150ms ease-out;
+    }
+
+    .menu-overlay.open .menu-content,
+    .menu-overlay.open .menu-footer {
+      transform: none;
+      transition: transform 40ms ease-out 10ms;
+    }
+
+    /* Links: 580×167 boxes 35px apart, Syne Bold 96px (scaled down on
+       narrow or short screens; all sizes are in em of the 96px design) */
     .menu-content {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: clamp(2.25rem, 5vh, 4rem);
-      width: 100%;
-      height: calc(100% - clamp(180px, 24vh, 240px));
-      margin: 0 auto;
-      padding: 120px var(--space-lg) 2rem;
-      text-align: center;
+      gap: 0.365em;
+      padding-top: 1px;
+      font-size: clamp(36px, min(6.67vw, 10vh), 96px);
     }
 
     .menu-item {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      /* 580px like Figma, wider for long words such as "Fähigkeiten" */
+      min-width: min(6.04em, calc(100vw - 32px));
+      height: 1.74em;
+      padding: 0.375em 0.45em 0;
       background: none;
       border: none;
       color: var(--color-text);
-      text-decoration: none;
       font-family: var(--font-family-heading);
-      font-size: clamp(2.25rem, 5vw, 4.25rem);
-      font-weight: 800;
-      line-height: 1.05;
-      transition: color 0.3s ease, transform 0.3s ease;
+      font-size: 1em;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
       cursor: pointer;
-      padding: 0;
-      position: relative;
-      align-self: center;
     }
 
+    /* Figma "13. TEXT BUTTON": one 4px outline at the box edge that morphs
+       Default: 39×52 corner bottom left -> hover: full underline (100ms
+       ease out) -> 10ms later a short line on the right (100ms ease out)
+       -> pressed: full box (40ms) */
     .menu-item::before {
       content: '';
       position: absolute;
-      left: -1.25rem;
-      bottom: -0.35rem;
-      width: 0.75rem;
-      height: 0.75rem;
-      border-left: 2px solid var(--color-text);
-      border-bottom: 2px solid var(--color-text);
-    }
-
-    .menu-item:hover,
-    .menu-item:focus {
-      color: var(--color-primary);
-      outline: none;
-      transform: translateX(4px);
+      left: 0;
+      bottom: 0;
+      width: 0.406em;
+      height: 0.54em;
+      box-sizing: border-box;
+      border: 4px solid transparent;
+      border-left-color: currentColor;
+      border-bottom-color: currentColor;
+      transition: all 40ms ease-out;
     }
 
     .menu-item:hover::before,
-    .menu-item:focus::before {
-      border-color: var(--color-primary);
+    .menu-item:focus-visible::before {
+      animation: menu-item-underline 210ms ease-out forwards;
     }
 
+    .menu-item:focus-visible {
+      outline: none;
+    }
+
+    .menu-item:active::before {
+      animation: none;
+      width: 100%;
+      height: 100%;
+      border-color: currentColor;
+    }
+
+    @keyframes menu-item-underline {
+      48% {
+        left: 0;
+        width: 100%;
+        height: 4px;
+        border-left-color: transparent;
+      }
+
+      100% {
+        left: 58%;
+        width: 42%;
+        height: 4px;
+        border-left-color: transparent;
+      }
+    }
+
+    /* Black block: on the 969px design its top runs from 652px (left)
+       down to 814px (right), so 317px tall with the right side 51% lower */
     .menu-footer {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: clamp(180px, 24vh, 240px);
-      background-color: var(--color-background);
-      clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
-      color: var(--color-text-dark);
+      height: clamp(240px, 33vh, 317px);
+      background-color: var(--color-text);
+      clip-path: polygon(0 0, 100% 51%, 100% 100%, 0 100%);
+      color: var(--color-background);
     }
 
     .menu-footer-content {
       height: 100%;
-      max-width: 1240px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 3.5rem var(--space-lg) 1.5rem;
+      padding: 0 100px 58px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -224,46 +293,79 @@
     .menu-contact {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 8px;
       align-items: flex-start;
     }
 
+    /* Syne ExtraBold 78px, 1% letter spacing, cream */
     .menu-say-hi {
-      color: #ffffff;
+      color: var(--color-background);
       font-family: var(--font-family-heading);
-      font-size: clamp(2.25rem, 4vw, 3.75rem);
+      font-size: 78px;
       font-weight: 800;
       line-height: 1;
+      letter-spacing: 0.01em;
       text-decoration: none;
     }
 
+    /* Overpass Light 23px, -2.5% letter spacing, cream */
     .menu-email {
-      color: #ffffff;
+      color: var(--color-background);
       font-family: var(--font-family-body);
-      font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+      font-size: 23px;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.025em;
       text-decoration: none;
     }
 
+    .menu-email:hover,
+    .menu-email:focus-visible {
+      text-decoration: underline;
+    }
+
+    /* Same 40px icon buttons as the footer, 42px apart */
     .menu-socials {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      padding-bottom: 0.25rem;
+      gap: 42px;
     }
 
     .menu-socials a {
-      width: 22px;
-      height: 22px;
-      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      padding: 4px;
+      color: var(--color-background);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: color 100ms ease-out;
+    }
+
+    .menu-socials a:hover,
+    .menu-socials a:focus-visible {
+      color: var(--color-primary);
     }
 
     .menu-socials svg {
       width: 100%;
       height: 100%;
       fill: currentColor;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .menu-item:hover::before,
+      .menu-item:focus-visible::before {
+        animation-duration: 1ms;
+      }
+
+      .menu-content,
+      .menu-footer,
+      .menu-overlay.open .menu-content,
+      .menu-overlay.open .menu-footer {
+        transform: none;
+        transition: none;
+      }
     }
 
     @media (max-width: 768px) {
@@ -276,13 +378,8 @@
       }
 
       .menu-content {
-        height: calc(100% - 170px);
-        padding: 100px var(--space-md) 1.5rem;
-        gap: 2rem;
-      }
-
-      .menu-item {
-        font-size: clamp(2rem, 9vw, 3.25rem);
+        font-size: clamp(32px, min(10vw, 8vh), 52px);
+        padding-top: 24px;
       }
 
       .menu-footer {
@@ -290,7 +387,7 @@
       }
 
       .menu-footer-content {
-        padding: 3.25rem var(--space-md) 1.25rem;
+        padding: 0 var(--space-md) 1.25rem;
       }
 
       .menu-say-hi {
@@ -300,6 +397,7 @@
       .menu-email {
         max-width: 170px;
         font-size: 0.75rem;
+        overflow-wrap: anywhere;
       }
 
       .menu-socials {
@@ -307,7 +405,7 @@
       }
 
       .menu-socials a {
-        width: 18px;
-        height: 18px;
+        width: 32px;
+        height: 32px;
       }
     }
