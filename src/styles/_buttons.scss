@@ -21,7 +21,13 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: padding 100ms ease-in-out, background-color 100ms ease-in-out, color 100ms ease-in-out;
+  transition: padding 100ms ease-in-out, background-color 100ms ease-in-out, color 100ms ease-in-out,
+    box-shadow 100ms ease-in-out;
+
+  /* Figma pressed variant: filled, "s2 shadow" */
+  &:active:not(:disabled) {
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.15);
+  }
 
   &:hover:not(:disabled),
   &:focus-visible {
@@ -64,6 +70,55 @@
     background-color: var(--color-background);
     color: var(--color-text);
     font-weight: 400;
+  }
+}
+
+/* ============================================================================
+   SECTION ARROWS (Figma: "10. ARROW RIGHT" / "11. ARROW LEFT")
+   Hover: the arrow stretches towards its tip (Variant3, 100ms ease-in-out),
+   then the tail catches up so the whole arrow sits 65px further along
+   (Variant2, 70ms ease-in). Scaled from the tail; the shift is 65/235 of
+   the arrow box, so it also fits the 250px mobile arrows.
+   --arrow-x: +1 for arrows pointing right (↘), -1 for left (↙).
+   ============================================================================ */
+
+.section-arrow {
+  --arrow-x: 1;
+
+  img {
+    transform-origin: 17.6% 17.6%;
+    transition: translate 100ms ease-in-out;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    translate: calc(var(--arrow-x) * 27.7%) 27.7%;
+    transition: translate 70ms ease-in 100ms;
+    animation: section-arrow-stretch 170ms ease-in-out;
+  }
+}
+
+.section-arrow--left {
+  --arrow-x: -1;
+
+  img {
+    transform-origin: 82.4% 17.6%;
+  }
+}
+
+@keyframes section-arrow-stretch {
+  59% {
+    scale: 1.43;
+    animation-timing-function: ease-in;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-arrow img,
+  .section-arrow:hover img,
+  .section-arrow:focus-visible img {
+    animation: none;
+    transition: none;
   }
 }
 

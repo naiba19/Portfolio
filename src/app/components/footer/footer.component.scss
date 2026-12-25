@@ -49,7 +49,7 @@
       font-size: var(--font-size-sm);
       color: var(--color-text-dark);
       text-decoration: none;
-      transition: color 0.3s ease;
+      transition: color 100ms ease-in;
       background: none;
       border: none;
       cursor: pointer;
@@ -81,21 +81,40 @@
       padding: 0;
     }
 
-    .back-to-top:hover {
-      background: none;
-      border: none;
-      color: var(--color-primary);
-    }
-
     .back-to-top svg {
-      width: 24px;
-      height: 24px;
-    }
-
-    .back-to-top img {
       width: 54px;
       height: 77px;
-      object-fit: contain;
+      color: var(--color-background);
+      overflow: visible;
+    }
+
+    /* Figma "7. arrow": on hover the head moves up 22px and the stem grows
+       with it (Variant2), smart animate, ease out, 300ms */
+    .up-head,
+    .up-stem {
+      transition: transform 300ms ease-out;
+    }
+
+    .up-stem {
+      transform-box: view-box;
+      transform-origin: 0 76px;
+    }
+
+    .back-to-top:hover .up-head,
+    .back-to-top:focus-visible .up-head {
+      transform: translateY(-22px);
+    }
+
+    .back-to-top:hover .up-stem,
+    .back-to-top:focus-visible .up-stem {
+      transform: scaleY(1.423);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .up-head,
+      .up-stem {
+        transition: none;
+      }
     }
 
     .footer-socials {
@@ -121,13 +140,35 @@
       justify-content: flex-end;
     }
 
-    /* Figma: "Legal notice button", padding 5px 10px */
+    /* Figma "3. Text button": Overpass 16px/120%, padding 5px 10px,
+       cream -> hover bold white with the underline */
     .footer-legal {
+      display: inline-grid;
       font-size: 16px;
+      line-height: 120%;
       padding: 5px 10px;
-      text-align: right;
+      text-align: center;
+      color: var(--color-background);
     }
 
+    .footer-legal:hover,
+    .footer-legal:focus-visible {
+      color: var(--color-white);
+    }
+
+    /* Hidden bold copy keeps the width, so the bold hover doesn't push
+       the neighbouring link (Figma fixes the button at 117px) */
+    .footer-legal::after {
+      content: attr(data-text);
+      font-weight: 700;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Figma "Github / Email / Linkedin button s3": 40px, hover ease out 100ms */
     .footer-socials a {
       width: 40px;
       height: 40px;
@@ -136,6 +177,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: color 100ms ease-out;
+    }
+
+    .footer-socials a:hover,
+    .footer-socials a:focus-visible {
+      color: var(--color-primary);
     }
 
     .footer-socials svg {

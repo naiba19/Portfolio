@@ -19,12 +19,16 @@
             </a>
           </div>
           <nav class="footer-legal-links" [attr.aria-label]="'footer.legalNav' | translate">
-            <a routerLink="/legal-notice" class="footer-link footer-legal">{{ 'footer.legal' | translate }}</a>
-            <a routerLink="/privacy" class="footer-link footer-legal">{{ 'footer.privacy' | translate }}</a>
+            <a routerLink="/legal-notice" class="footer-link footer-legal" [attr.data-text]="'footer.legal' | translate">{{ 'footer.legal' | translate }}</a>
+            <a routerLink="/privacy" class="footer-link footer-legal" [attr.data-text]="'footer.privacy' | translate">{{ 'footer.privacy' | translate }}</a>
           </nav>
         </div>
         <button (click)="scrollToTop()" class="back-to-top" [attr.aria-label]="'footer.backToTop' | translate">
-          <img src="./arrows/up.svg" alt="" aria-hidden="true">
+          <!-- Inline so the stem can grow on hover (Figma "7. arrow") -->
+          <svg viewBox="0 0 54 77" fill="none" aria-hidden="true">
+            <path class="up-head" d="M44.8525 38.1265L26.9263 24.0002L9.00011 38.1265" stroke-width="4" stroke="currentColor"/>
+            <path class="up-stem" d="M26.9268 76.0439L26.9268 24" stroke-width="4" stroke="currentColor"/>
+          </svg>
         </button>
       </div>
     </footer>
