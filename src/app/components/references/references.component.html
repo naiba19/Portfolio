@@ -6,9 +6,7 @@
     @for (reference of references; track reference.name) {
       <figure class="reference-card">
         <figcaption class="reference-head">
-          <svg class="reference-quote" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" fill="currentColor" />
-          </svg>
+          <img class="reference-quote" src="./icons/format_quote.svg" alt="" width="40" height="40">
           @if (reference.linkedin) {
             <a class="reference-name" [href]="reference.linkedin" target="_blank" rel="noopener noreferrer"
                [attr.aria-label]="('references.linkedin' | translate) + ' ' + reference.name">{{ reference.name }}</a>
