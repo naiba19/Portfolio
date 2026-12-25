@@ -329,6 +329,15 @@
       line-height: 1;
       letter-spacing: 0.01em;
       text-decoration: none;
+      transition: color 100ms ease-in-out;
+    }
+
+    /* Figma "35. Tittle interaction neg": while hovering, cream ->
+       highlight colour, smart animate ease in and out 100ms */
+    .menu-say-hi:hover,
+    .menu-say-hi:focus-visible {
+      color: var(--color-primary);
+      outline: none;
     }
 
     /* Overpass Light 23px, -2.5% letter spacing, cream */
