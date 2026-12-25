@@ -55,6 +55,15 @@
       "join": "A Kanban-based project management tool with task management, user assignment, and clear status views."
     }
   },
+  "references": {
+    "title": "References",
+    "intro": "I thrive both independently and as part of a team. Here’s what my colleagues have to say about working with me.",
+    "scrollToContact": "Scroll to Contact section",
+    "linkedin": "LinkedIn profile of",
+    "stefan": "I first worked with Naiba on the group project \"Travel Blog\" and later on the group project \"Join\". With the global styles she laid the design foundation, making sure from the start that we worked very close to the Figma template and met the checklists. Building the start animation and the code for features, she surprised not only us but herself again and again, and showed that there is more in her than she lets on. I would be very happy to work with her again and I'm curious to see what else she can do.",
+    "patrick": "Working with Naiba was a real pleasure. She is very competent, works cleanly and in a structured way, and is always friendly and adaptable. I especially valued her reliability and her open communication in the team. A great colleague I would happily work with again any time!",
+    "placeholder": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+  },
   "contact": {
     "title": "Say Hi!",
     "projectTitle": "Want to discuss a new project?",

@@ -8,6 +8,7 @@ import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
 import { SkillsComponent } from './components/skills/skills.component';
 import { PortfolioComponent } from './components/projects/projects.component';
+import { ReferencesComponent } from './components/references/references.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { LEGAL_PAGE_PATHS } from './app.routes';
 
@@ -23,6 +24,7 @@ import { LEGAL_PAGE_PATHS } from './app.routes';
     AboutComponent,
     SkillsComponent,
     PortfolioComponent,
+    ReferencesComponent,
     ContactComponent
   ],
   templateUrl: './app.html',

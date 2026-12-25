@@ -1,0 +1,30 @@
+<section class="references">
+  <h2 class="references-title">{{ 'references.title' | translate }}</h2>
+  <p class="references-intro">{{ 'references.intro' | translate }}</p>
+
+  <div class="references-cards">
+    @for (reference of references; track reference.name) {
+      <figure class="reference-card">
+        <figcaption class="reference-head">
+          <svg class="reference-quote" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" fill="currentColor" />
+          </svg>
+          @if (reference.linkedin) {
+            <a class="reference-name" [href]="reference.linkedin" target="_blank" rel="noopener noreferrer"
+               [attr.aria-label]="('references.linkedin' | translate) + ' ' + reference.name">{{ reference.name }}</a>
+          } @else {
+            <span class="reference-name">{{ reference.name }}</span>
+          }
+          <span class="reference-role">{{ reference.role }}</span>
+        </figcaption>
+        <blockquote class="reference-text">{{ reference.textKey | translate }}</blockquote>
+      </figure>
+    }
+  </div>
+
+  <div class="references-arrow-row">
+    <button type="button" class="references-arrow" (click)="scrollToContact()" [attr.aria-label]="'references.scrollToContact' | translate">
+      <img src="./arrows/right-skills.svg" alt="">
+    </button>
+  </div>
+</section>

@@ -55,6 +55,15 @@
       "join": "Ein Kanban-gestütztes Projektmanagement-Tool mit Aufgabenverwaltung, Benutzerzuweisung und übersichtlichen Statusansichten."
     }
   },
+  "references": {
+    "title": "Referenzen",
+    "intro": "Ich arbeite gerne selbstständig und im Team. Das sagen meine Kolleginnen und Kollegen über die Zusammenarbeit mit mir.",
+    "scrollToContact": "Zum Kontakt scrollen",
+    "linkedin": "LinkedIn-Profil von",
+    "stefan": "Mit Naiba habe ich erst im Gruppenprojekt \"Reiseblog\" und später im Gruppenprojekt \"Join\" zusammengearbeitet. Sie hat mit den globalen Styles die gestalterische Grundlage gelegt und somit von Beginn an dafür gesorgt, dass wir sehr nahe an der Figma-Vorlage arbeiten und ebenfalls die Checklisten einhalten. Mit dem Aufbau der Startanimation und Codes zu Funktionen hat sie nicht nur uns, sondern auch sich selbst immer wieder überrascht und gezeigt, dass mehr in ihr steckt, als sie vermuten lässt. Ich arbeite sehr gerne wieder mit ihr zusammen und bin neugierig darauf, was sie noch alles kann.",
+    "patrick": "Die Zusammenarbeit mit Naiba hat mir wirklich viel Freude bereitet. Sie ist fachlich sehr kompetent, arbeitet sauber und strukturiert und ist dabei immer freundlich und anpassungsfähig. Besonders geschätzt habe ich ihre Zuverlässigkeit und die offene Kommunikation im Team. Eine tolle Kollegin, mit der ich jederzeit gerne wieder zusammenarbeiten würde!",
+    "placeholder": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+  },
   "contact": {
     "title": "Sag Hallo!",
     "projectTitle": "Möchtest du ein neues Projekt besprechen?",

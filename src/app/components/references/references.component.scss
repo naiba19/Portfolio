@@ -1,0 +1,191 @@
+/* Figma desktop: 120px below the portfolio, title 78px, intro 22px 51px lower,
+   cards 40px below the intro: 397px wide, min 344px tall, 24px apart, 4px border,
+   padding 24/16. Arrow 235px at the right, in a 300px-tall row. */
+.references {
+  padding: 24px 100px 0;
+  background-color: var(--color-background);
+}
+
+.references-title {
+  margin: 0 auto 51px;
+  font-family: var(--font-family-heading);
+  font-size: 78px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-text);
+  animation: references-title-color 4s ease-in-out infinite;
+  will-change: color;
+}
+
+@keyframes references-title-color {
+  0%, 100% { color: var(--color-text); }
+  25%, 75% { color: var(--color-primary); }
+  50% { color: var(--color-text); }
+}
+
+.references-intro {
+  max-width: 560px;
+  margin: 0 auto 40px;
+  font-family: var(--font-family-body);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 120%;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.references-cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.reference-card {
+  box-sizing: border-box;
+  flex: 0 1 397px;
+  min-height: 344px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 24px 16px;
+  border: 4px solid var(--color-text);
+  background-color: var(--color-background);
+}
+
+/* Quote icon 40px, 16px to the name, name and role 8px apart */
+.reference-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.reference-quote {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.reference-name {
+  font-family: var(--font-family-heading);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 120%;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 100ms ease-in;
+}
+
+.reference-name:hover,
+.reference-name:focus-visible {
+  color: var(--color-primary);
+}
+
+.reference-role {
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 120%;
+  color: var(--color-text);
+}
+
+.reference-text {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 120%;
+  color: var(--color-text);
+}
+
+.references-arrow-row {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1240px;
+  height: 300px;
+  margin: 0 auto;
+}
+
+.references-arrow {
+  display: block;
+  width: 235px;
+  height: 235px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.references-arrow img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .references-title {
+    animation: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .references {
+    padding: 24px 48px 0;
+  }
+
+  .references-title {
+    font-size: 64px;
+  }
+}
+
+/* Figma mobile (390px): title 36px, intro 20px 33px lower, cards 55px below it,
+   full width minus 16px, stacked 24px apart; arrow 250px on the left */
+@media (max-width: 768px) {
+  .references {
+    padding: 0 16px;
+  }
+
+  .references-title {
+    margin-bottom: 33px;
+    /* "References" is about 9.5em wide: shrink below 390px */
+    font-size: min(36px, calc((100vw - 32px) / 9.8));
+  }
+
+  .references-intro {
+    max-width: 346px;
+    margin-bottom: 55px;
+    font-size: 20px;
+  }
+
+  .references-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .reference-card {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 358px;
+  }
+
+  .references-arrow-row {
+    justify-content: flex-start;
+    height: auto;
+  }
+
+  .references-arrow {
+    width: 250px;
+    height: 250px;
+    margin-left: 18px;
+  }
+}
