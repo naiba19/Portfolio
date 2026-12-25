@@ -15,24 +15,23 @@
             <div class="project-content">
               <div class="project-text">
                 <div class="project-number">{{ project.id | number: '2.0-0' }}/{{ projects.length | number: '2.0-0' }}</div>
-                <h3 class="project-name">{{ project.name }}</h3>
-                
-                <p class="project-description">
-                  {{ project.descriptionKey | translate }}
-                </p>
-                
-                <div class="project-tech">
-                  <span *ngFor="let tech of project.technologies" class="tech-label">
-                    {{ tech }}
-                  </span>
+                <!-- Figma: title, tech list, description 15px apart; button 35px below -->
+                <div class="project-info">
+                  <h3 class="project-name">{{ project.name }}</h3>
+
+                  <div class="project-tech">
+                    <span *ngFor="let tech of project.technologies" class="tech-label">{{ tech }}</span>
+                  </div>
+
+                  <p class="project-description">
+                    {{ project.descriptionKey | translate }}
+                  </p>
                 </div>
 
+                <!-- The live demo opens from the round arrow on the photo -->
                 <div class="project-actions">
                   <a *ngIf="project.github" [href]="project.github" target="_blank" rel="noopener noreferrer" class="project-link btn-primary">
                     GitHub
-                  </a>
-                  <a *ngIf="project.demo" [href]="project.demo" target="_blank" rel="noopener noreferrer" class="project-link btn-primary">
-                    {{ 'portfolio.liveDemo' | translate }}
                   </a>
                 </div>
               </div>
