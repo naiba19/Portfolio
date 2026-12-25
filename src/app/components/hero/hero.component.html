@@ -18,7 +18,11 @@
       </div>
 
       <button class="hero-scroll-btn" (click)="scrollToAbout()" [attr.aria-label]="'hero.scrollAria' | translate">
-        <img class="down-arrow" src="./arrows/down.svg" alt="" aria-hidden="true">
+        <!-- Inline so stem and head can move on their own (Figma "15. arrow") -->
+        <svg class="down-arrow" viewBox="0 0 116 180" fill="none" aria-hidden="true">
+          <path class="down-arrow-stem" d="M58 0V100" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"/>
+          <path class="down-arrow-head" d="M33 -25L58 0L83 -25" stroke="currentColor" stroke-width="4"/>
+        </svg>
         <span class="scroll-text">{{ 'hero.scroll' | translate }}</span>
       </button>
     </section>

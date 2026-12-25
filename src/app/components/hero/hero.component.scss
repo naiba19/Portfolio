@@ -115,13 +115,52 @@
   cursor: pointer;
 }
 
+/* Figma "15. arrow": the arrow flows through its 116×180 frame
+   Default (empty) -> appears at the top (Variant2, 200ms) -> grows to full
+   length (Variant6, 100ms) -> slides to the bottom (Variant3, 100ms) ->
+   head (Variant7) and stem (Variant4, Variant5) sink out, 100ms each,
+   all ease in with 20ms pauses -> 900ms empty -> again. 1.7s in total. */
 .down-arrow {
-  box-sizing: border-box;
+  display: block;
   width: 116px;
   height: 180px;
-  padding: 10px;
-  animation: arrow-flow 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-  will-change: transform;
+  overflow: hidden;
+  color: var(--color-text);
+}
+
+.down-arrow-stem,
+.down-arrow-head {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: 1.7s ease-in infinite;
+}
+
+/* Stem: a 100-unit line moved to its top end and stretched to its length */
+.down-arrow-stem {
+  animation-name: down-arrow-stem;
+}
+
+/* Head: its tip moved to where the stem ends */
+.down-arrow-head {
+  animation-name: down-arrow-head;
+}
+
+@keyframes down-arrow-stem {
+  0%, 0.1% { transform: translateY(0) scaleY(0); }
+  11.8%, 13% { transform: translateY(2px) scaleY(0.44); }
+  18.9%, 20% { transform: translateY(0) scaleY(0.94); }
+  25.9%, 27.1% { transform: translateY(80px) scaleY(0.94); }
+  33%, 34.1% { transform: translateY(130px) scaleY(1); }
+  40%, 41.1% { transform: translateY(160px) scaleY(1); }
+  47.1%, 100% { transform: translateY(184px) scaleY(1); }
+}
+
+@keyframes down-arrow-head {
+  0%, 0.1% { transform: translateY(0); }
+  11.8%, 13% { transform: translateY(46px); }
+  18.9%, 20% { transform: translateY(94px); }
+  25.9%, 27.1% { transform: translateY(174px); }
+  33%, 100% { transform: translateY(230px); }
 }
 
 .scroll-text {
@@ -136,14 +175,19 @@
   text-align: center;
 }
 
-@keyframes arrow-flow {
-  0%, 100% { transform: translateY(-10px); }
-  50% { transform: translateY(10px); }
-}
-
+/* No motion: show the full arrow standing at the bottom (Variant3) */
 @media (prefers-reduced-motion: reduce) {
-  .down-arrow {
+  .down-arrow-stem,
+  .down-arrow-head {
     animation: none;
+  }
+
+  .down-arrow-stem {
+    transform: translateY(80px) scaleY(0.94);
+  }
+
+  .down-arrow-head {
+    transform: translateY(174px);
   }
 }
 

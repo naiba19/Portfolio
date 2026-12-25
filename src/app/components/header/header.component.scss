@@ -82,11 +82,22 @@
       font-size: 16px;
       font-weight: 600;
       line-height: 1;
-      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .lang-button:hover {
-      color: var(--color-primary);
+    /* Figma "Language single component", all changes instant:
+       inactive -> hover: underlined -> pressed: black 2px box
+       -> active: 2px box in the highlight colour */
+    .lang-button:hover:not(.active),
+    .lang-button:focus-visible:not(.active) {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      outline: none;
+    }
+
+    .lang-button:active:not(.active) {
+      border-color: var(--color-text);
+      text-decoration: none;
     }
 
     .lang-button.active {
