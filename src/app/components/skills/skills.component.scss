@@ -92,8 +92,24 @@
 /* Figma "19. Icon + Name s3", while hovering the cell: the name turns to
    the highlight colour and the icon slides out to the right and back in
    from the left (four 50ms steps), holds 800ms, then starts again */
-.skill-item:hover .skill-icon {
-  animation: skill-slide-through 1s infinite;
+@media (hover: hover) {
+  .skill-item:hover .skill-icon {
+    animation: skill-slide-through 1s infinite;
+  }
+
+  .skill-item:hover .skill-label {
+    color: var(--color-primary);
+  }
+}
+
+/* Figma "54. Icon + Name s3 mobile": a tap plays the same slide once
+   (.is-tapped is set for 1050ms in skills.component.ts) */
+.skill-item.is-tapped .skill-icon {
+  animation: skill-slide-through 1s 1;
+}
+
+.skill-item.is-tapped .skill-label {
+  color: var(--color-primary);
 }
 
 .skill-icon {
@@ -152,10 +168,6 @@
   font-weight: 700;
   line-height: 18px;
   transition: color 50ms cubic-bezier(0.36, 0, 0.66, -0.56);
-}
-
-.skill-item:hover .skill-label {
-  color: var(--color-primary);
 }
 
 .skills-message {

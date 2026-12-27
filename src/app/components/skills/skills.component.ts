@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ScrollService } from '../../services/scroll.service';
@@ -18,7 +18,10 @@ interface Skill {
   styleUrl: './skills.component.scss'
 })
 export class SkillsComponent {
-  constructor(private scrollService: ScrollService) {}
+  constructor(
+    private scrollService: ScrollService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   animatingIcons = new Set<number>();
 
@@ -35,18 +38,41 @@ export class SkillsComponent {
     { icon: './skills/material-design-icon.svg', label: 'Material Design', category: 'frontend' },
   ];
 
-  onIconMouseEnter(index: number): void {
-    if (!this.animatingIcons.has(index)) {
+  /** Icons tapped on a touch screen: they play the slide once, then reset. */
+  tappedIcons = new Set<number>();
+
+  onIconPointerEnter(event: PointerEvent, index: number): void {
+    if (event.pointerType !== 'touch') {
       this.animatingIcons.add(index);
     }
   }
 
-  onIconMouseLeave(index: number): void {
-    this.animatingIcons.delete(index);
+  onIconPointerLeave(event: PointerEvent, index: number): void {
+    if (event.pointerType !== 'touch') {
+      this.animatingIcons.delete(index);
+    }
+  }
+
+  /** Figma "54. Icon + Name s3 mobile": a tap turns the name blue, slides the
+   *  icon out right and back in from the left, holds 800ms, then resets. */
+  onIconPointerDown(event: PointerEvent, index: number): void {
+    if (event.pointerType !== 'touch' || this.tappedIcons.has(index)) {
+      return;
+    }
+    this.tappedIcons.add(index);
+    // No zone.js: tell Angular to re-render when the timer ends
+    setTimeout(() => {
+      this.tappedIcons.delete(index);
+      this.cdr.markForCheck();
+    }, 1050);
+  }
+
+  isTapped(index: number): boolean {
+    return this.tappedIcons.has(index);
   }
 
   isAnimating(index: number): boolean {
-    return this.animatingIcons.has(index);
+    return this.animatingIcons.has(index) || this.tappedIcons.has(index);
   }
 
   scrollToPortfolio(): void {
