@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -19,7 +19,7 @@ interface Project {
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss'
 })
-export class PortfolioComponent {
+export class PortfolioComponent implements AfterViewInit, OnDestroy {
   projects: Project[] = [
     {
       id: 1,
@@ -50,4 +50,27 @@ export class PortfolioComponent {
     }
   ];
 
+  private observer?: IntersectionObserver;
+
+  constructor(private host: ElementRef<HTMLElement>) {}
+
+  /** Touch screens play the Figma mobile reveal once per project, when
+   *  most of it is on screen (the CSS uses .is-revealed under hover: none). */
+  ngAfterViewInit(): void {
+    if (typeof IntersectionObserver === 'undefined') return;
+    this.observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.closest('.project')?.classList.add('is-revealed');
+          this.observer?.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.6 });
+    this.host.nativeElement.querySelectorAll('.project-image-container')
+      .forEach(el => this.observer!.observe(el));
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+  }
 }

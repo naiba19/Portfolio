@@ -324,18 +324,47 @@
       }
     }
 
-    /* Touch screens have no hover: show the end state, so the arrow link
-       to the live demo stays reachable */
+    /* Touch screens have no hover. Figma "55./56. … s3 mobile": Default
+       (grey photo) -> Hover: colour (50ms ease in) -> Transition1: frame +
+       small arrow pointing down (80ms linear) -> end: arrow turns to ↗,
+       text and button appear (150ms linear), and it stays like that.
+       It plays once when the project scrolls into view (.is-revealed is
+       set in projects.component.ts). */
     @media (hover: none) {
+      .project.is-revealed .image-frame img {
+        filter: none;
+        transition: filter 50ms ease-in 300ms;
+      }
+
+      .project.is-revealed .project-image-container::before {
+        opacity: 1;
+        transition: opacity 80ms linear 350ms;
+      }
+
+      .project.is-revealed .project-arrow {
+        opacity: 1;
+        transform: none;
+        animation: project-arrow-in 230ms linear 350ms backwards;
+      }
+
+      .project.is-revealed .project-text > * {
+        opacity: 1;
+        transition: opacity 150ms linear 430ms;
+      }
+    }
+
+    @media (hover: none) and (prefers-reduced-motion: reduce) {
       .image-frame img {
         filter: none;
       }
 
       .project-image-container::before,
       .project-arrow,
-      .project-text > :not(.project-number) {
+      .project-text > * {
         opacity: 1;
         transform: none;
+        animation: none !important;
+        transition: none !important;
       }
     }
 
@@ -404,9 +433,40 @@
         direction: ltr;
       }
 
+      /* Figma mobile: number, photo, then title / tech / description
+         (26px under the photo, 15px apart) and the button 30px lower */
       .project-content {
         grid-template-columns: 1fr;
-        row-gap: 32px;
+        row-gap: 0;
+      }
+
+      .project-text {
+        display: contents;
+      }
+
+      .project-image-container {
+        order: 1;
+      }
+
+      .project-info {
+        order: 2;
+        margin-top: 26px;
+      }
+
+      .project-actions {
+        order: 3;
+        margin: 30px 0 0;
+      }
+
+      /* Photo on the right: text and button right-aligned too */
+      .project:nth-child(even) .project-info {
+        align-items: flex-end;
+        text-align: right;
+      }
+
+      .project:nth-child(even) .project-tech,
+      .project:nth-child(even) .project-actions {
+        justify-content: flex-end;
       }
 
       .project:nth-child(even) .project-content {
@@ -434,22 +494,24 @@
         max-width: none;
       }
 
+      /* Syne ExtraBold 32px/120%, tech Overpass 20px/120% */
       .project-name {
-        font-size: var(--font-size-xl);
+        font-size: 32px;
+        line-height: 120%;
       }
 
       .project-tech {
-        font-size: 18px;
+        font-size: 20px;
       }
 
       /* The container hugs the 316px photo, so frame and arrow line up.
-         Photo left: frame 10px right, arrow on the right edge; photo
-         right: the other way round (the text is above, not beside). */
+         Photo left: frame 10px right and 12px down, arrow on its right
+         edge; photo right: the other way round. */
       .project-image-container {
         width: min(316px, 100%);
         justify-self: start;
         --frame-x: 10px;
-        --frame-offset: 10px;
+        --frame-offset: 12px;
       }
 
       .project:nth-child(even) .project-image-container {
@@ -462,21 +524,22 @@
         aspect-ratio: 316 / 200;
       }
 
+      /* 37.5px arrow with a 3px cream ring, centred on the frame edge */
       .project-arrow,
       .project:nth-child(odd) .project-arrow {
-        top: calc(50% - 24px);
-        left: calc(100% - 24px);
-        width: 48px;
-        height: 48px;
+        top: calc(50% + var(--frame-offset) - 18.75px);
+        left: calc(100% + var(--frame-x) - 18.75px);
+        width: 37.5px;
+        height: 37.5px;
         border-width: 3px;
       }
 
       .project:nth-child(even) .project-arrow {
-        left: -24px;
+        left: calc(var(--frame-x) - 18.75px);
       }
 
       .project-arrow svg {
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
       }
     }
