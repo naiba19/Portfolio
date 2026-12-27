@@ -258,9 +258,21 @@
       transition: all 40ms ease-out;
     }
 
-    .menu-item:hover::before,
+    /* Hover only with a real mouse, so it can't stick after a tap */
+    @media (hover: hover) {
+      .menu-item:hover::before {
+        animation: menu-item-underline 210ms ease-out forwards;
+      }
+    }
+
     .menu-item:focus-visible::before {
       animation: menu-item-underline 210ms ease-out forwards;
+    }
+
+    /* Figma "49. TEXT BUTTON mobile": a finger on the link runs underline ->
+       short line -> box (.is-touching is set in app.component.ts) */
+    .menu-item.is-touching::before {
+      animation: menu-item-press 250ms ease-out forwards;
     }
 
     .menu-item:focus-visible {
@@ -272,6 +284,29 @@
       width: 100%;
       height: 100%;
       border-color: currentColor;
+    }
+
+    @keyframes menu-item-press {
+      40% {
+        left: 0;
+        width: 100%;
+        height: 4px;
+        border-left-color: transparent;
+      }
+
+      70% {
+        left: 58%;
+        width: 42%;
+        height: 4px;
+        border-left-color: transparent;
+      }
+
+      100% {
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-color: currentColor;
+      }
     }
 
     @keyframes menu-item-underline {
@@ -387,7 +422,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .menu-item:hover::before,
-      .menu-item:focus-visible::before {
+      .menu-item:focus-visible::before,
+      .menu-item.is-touching::before {
         animation-duration: 1ms;
       }
 
@@ -409,9 +445,18 @@
         height: calc(100dvh - 92px);
       }
 
+      /* Figma "49. TEXT BUTTON mobile": Syne Bold 45px in a 278×80 box,
+         35px apart, same corner / underline / box states as desktop
+         (smaller on narrow or short phones) */
       .menu-content {
-        font-size: clamp(32px, min(10vw, 8vh), 52px);
+        font-size: clamp(32px, min(11.5vw, 7vh), 45px);
+        gap: 35px;
         padding-top: 24px;
+      }
+
+      .menu-item {
+        min-width: min(6.18em, calc(100vw - 32px));
+        height: 1.78em;
       }
 
       .menu-footer {

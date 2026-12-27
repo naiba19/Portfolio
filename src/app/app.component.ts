@@ -50,12 +50,12 @@ export class App implements OnInit, OnDestroy {
     this.routerSubscription?.unsubscribe();
   }
 
-  /** Figma mobile Variant4 ("while pressing"): mobile browsers apply :active
-   *  unreliably, so a finger on a button is marked with .is-touching. */
+  /** Figma mobile "while pressing" (buttons Variant4, menu links): mobile
+   *  browsers apply :active unreliably, so a finger on one is marked with .is-touching. */
   @HostListener('document:pointerdown', ['$event'])
   onButtonPointerDown(event: PointerEvent): void {
     if (event.pointerType !== 'touch') return;
-    const button = (event.target as HTMLElement | null)?.closest<HTMLElement>('.btn-primary, .btn-secondary');
+    const button = (event.target as HTMLElement | null)?.closest<HTMLElement>('.btn-primary, .btn-secondary, .menu-item');
     if (button && !button.matches(':disabled')) button.classList.add('is-touching');
   }
 
