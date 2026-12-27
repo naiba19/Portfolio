@@ -420,6 +420,118 @@
       fill: currentColor;
     }
 
+    /* ========================================================================
+       MOBILE (Figma "50. menu mobile", 390×969)
+       default: logo + burger only, 25px side padding
+       transition1 -> click: EN/DE appear between logo and burger, links
+       slide up 108px (gap 39 -> 35), black block slides up 189px,
+       40ms ease out. transition out -> default: back, 200ms ease in.
+       ======================================================================== */
+    @media (max-width: 768px) {
+      .header-container {
+        padding: 0 25px;
+      }
+
+      /* logo, EN/DE and burger spread out (space-between) */
+      .header-right {
+        display: contents;
+      }
+
+      .logo-mark {
+        width: 85px;
+        height: 30px;
+      }
+
+      .language-toggle {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 200ms ease-in, visibility 0s linear 200ms;
+      }
+
+      .header.menu-open .language-toggle {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 40ms ease-out 10ms, visibility 0s;
+      }
+
+      /* Links on top, black block at the bottom; on short phones the
+         menu scrolls instead of the two overlapping */
+      .menu-overlay {
+        height: calc(100dvh - 92px);
+        display: flex;
+        flex-direction: column;
+        transition: opacity 200ms ease-in, visibility 0s linear 200ms;
+      }
+
+      /* Figma "49. TEXT BUTTON mobile": Syne Bold 45px in a 278×80 box,
+         same corner / underline / box states as desktop (smaller on narrow
+         phones). Links start 218px from the top on the 969px design. */
+      .menu-content {
+        flex-shrink: 0;
+        font-size: clamp(32px, min(11.5vw, 7vh), 45px);
+        gap: 39px;
+        padding: clamp(24px, calc(100dvh - 726px), 126px) 0 24px;
+        transform: translateY(108px);
+        transition: transform 200ms ease-in, gap 200ms ease-in;
+      }
+
+      .menu-overlay.open .menu-content {
+        gap: 35px;
+        transform: none;
+        transition: transform 40ms ease-out 10ms, gap 40ms ease-out 10ms;
+      }
+
+      .menu-item {
+        min-width: min(6.18em, calc(100vw - 32px));
+        height: 1.78em;
+      }
+
+      /* Black block 318px, top edge drops 44px across 390px (same angle
+         as desktop) */
+      .menu-footer {
+        position: relative;
+        flex-shrink: 0;
+        margin-top: auto;
+        height: clamp(280px, 33dvh, 318px);
+        clip-path: polygon(0 0, 100% 11.3vw, 100% 100%, 0 100%);
+        transform: translateY(189px);
+        transition: transform 200ms ease-in;
+      }
+
+      .menu-overlay.open .menu-footer {
+        transform: none;
+        transition: transform 40ms ease-out 10ms;
+      }
+
+      /* Say hi! + email left (25px), icons in their own row right (20px),
+         58px from the bottom */
+      .menu-footer-content {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-end;
+        padding: 0 20px 58px 25px;
+      }
+
+      .menu-contact {
+        gap: 9px;
+      }
+
+      .menu-say-hi {
+        font-size: 45px;
+      }
+
+      .menu-email {
+        font-size: 23px;
+        overflow-wrap: anywhere;
+      }
+
+      .menu-socials {
+        align-self: flex-end;
+        gap: 42px;
+        margin-top: 56px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .menu-item:hover::before,
       .menu-item:focus-visible::before,
@@ -433,56 +545,5 @@
       .menu-overlay.open .menu-footer {
         transform: none;
         transition: none;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .header-right {
-        gap: 24px;
-      }
-
-      .menu-overlay {
-        height: calc(100dvh - 92px);
-      }
-
-      /* Figma "49. TEXT BUTTON mobile": Syne Bold 45px in a 278×80 box,
-         35px apart, same corner / underline / box states as desktop
-         (smaller on narrow or short phones) */
-      .menu-content {
-        font-size: clamp(32px, min(11.5vw, 7vh), 45px);
-        gap: 35px;
-        padding-top: 24px;
-      }
-
-      .menu-item {
-        min-width: min(6.18em, calc(100vw - 32px));
-        height: 1.78em;
-      }
-
-      .menu-footer {
-        height: 170px;
-      }
-
-      .menu-footer-content {
-        padding: 0 var(--space-md) 1.25rem;
-      }
-
-      .menu-say-hi {
-        font-size: 2.25rem;
-      }
-
-      .menu-email {
-        max-width: 170px;
-        font-size: 0.75rem;
-        overflow-wrap: anywhere;
-      }
-
-      .menu-socials {
-        gap: 0.75rem;
-      }
-
-      .menu-socials a {
-        width: 32px;
-        height: 32px;
       }
     }
