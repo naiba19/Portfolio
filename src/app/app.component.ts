@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { Subscription, filter } from 'rxjs';
@@ -48,5 +48,29 @@ export class App implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routerSubscription?.unsubscribe();
+  }
+
+  /** Figma mobile Variant4 ("while pressing"): mobile browsers apply :active
+   *  unreliably, so a finger on a button is marked with .is-touching. */
+  @HostListener('document:pointerdown', ['$event'])
+  onButtonPointerDown(event: PointerEvent): void {
+    if (event.pointerType !== 'touch') return;
+    const button = (event.target as HTMLElement | null)?.closest<HTMLElement>('.btn-primary, .btn-secondary');
+    if (button && !button.matches(':disabled')) button.classList.add('is-touching');
+  }
+
+  @HostListener('document:pointerup')
+  @HostListener('document:pointercancel')
+  onButtonPointerUp(): void {
+    document.querySelectorAll('.is-touching').forEach(el => el.classList.remove('is-touching'));
+  }
+
+  /** Figma button Variant3: after a click the button stays filled for 400ms. */
+  @HostListener('document:click', ['$event'])
+  onButtonClick(event: MouseEvent): void {
+    const button = (event.target as HTMLElement | null)?.closest<HTMLElement>('.btn-primary, .btn-secondary');
+    if (!button || button.matches(':disabled')) return;
+    button.classList.add('is-pressed');
+    setTimeout(() => button.classList.remove('is-pressed'), 400);
   }
 }
