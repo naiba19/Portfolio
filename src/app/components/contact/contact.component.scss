@@ -353,8 +353,11 @@
     clip-path: polygon(0 0, 100% 49px, 100% 100%, 0 100%);
   }
 
+  /* Figma "60. Tittle interaction negmobile": cream 800ms -> highlight
+     colour (100ms ease in and out) -> 1600ms -> cream (200ms ease in) */
   .contact-title {
     font-size: 45px;
+    animation: contact-title-mobile 2.7s infinite;
   }
 
   .contact-project-title {
@@ -371,8 +374,10 @@
     margin: 43px 0 0;
   }
 
+  /* 38px: the 16px error line (10px + 19px) plus the next label, which
+     sits 9px above its field, without touching */
   .contact-fields {
-    gap: 34px;
+    gap: 38px;
   }
 
   .form-input {
@@ -388,8 +393,24 @@
     top: 7.5px;
   }
 
+  /* Figma "61./62. … mobile s3": done = 2px box, error text 16px */
+  .form-group.valid .form-input:not(:focus) {
+    border-width: 2px;
+  }
+
+  .error-state {
+    font-size: 16px;
+  }
+
+  /* Figma "63. Message text box mobile s3": 340×202, text and label 15px
+     down, text 251px wide so it stays clear of the icon */
   .form-textarea {
     height: 202px;
+    padding: 15px 64px 15px 25px;
+  }
+
+  .form-textarea + .form-label {
+    top: 15px;
   }
 
   /* Figma has 12px; 34px leaves room for the message error */
@@ -399,5 +420,33 @@
 
   .checkbox-group {
     align-items: flex-start;
+  }
+
+  /* Figma "64. mobile Privacy Policy component": the red line starts under
+     the checkbox, 12px/120% */
+  .privacy-error {
+    min-height: 14.4px;
+    padding-left: 0;
+    line-height: 120%;
+  }
+}
+
+@keyframes contact-title-mobile {
+  0%, 29.63% {
+    color: var(--color-background);
+    animation-timing-function: ease-in-out;
+  }
+  33.33%, 92.59% {
+    color: var(--color-primary);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    color: var(--color-background);
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .contact-title {
+    animation: none;
   }
 }
