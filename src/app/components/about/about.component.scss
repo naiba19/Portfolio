@@ -253,4 +253,71 @@
         height: 250px;
         margin: 0 0 0 14px;
       }
+
+      /* Figma "51. Tittle interaction mobile": black 800ms -> highlight
+         colour (100ms ease in and out) -> 1600ms -> black (200ms ease in) */
+      .about-title {
+        animation: about-title-mobile 2.7s infinite;
+      }
+
+      /* Figma "52. photo interaction mobile": no hover on phones, so the
+         frame + shadow come by themselves: 1000ms -> on (100ms ease in)
+         -> 1600ms -> off (100ms linear) */
+      .about-image-frame {
+        animation: about-photo-shadow 2.8s infinite;
+      }
+
+      .about-image-frame::after {
+        animation: about-photo-frame 2.8s infinite;
+      }
+    }
+
+    @keyframes about-title-mobile {
+      0%, 29.63% {
+        color: var(--color-text);
+        animation-timing-function: ease-in-out;
+      }
+      33.33%, 92.59% {
+        color: var(--color-primary);
+        animation-timing-function: ease-in;
+      }
+      100% {
+        color: var(--color-text);
+      }
+    }
+
+    @keyframes about-photo-frame {
+      0%, 35.71% {
+        opacity: 0;
+        animation-timing-function: ease-in;
+      }
+      39.29%, 96.43% {
+        opacity: 1;
+        animation-timing-function: linear;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes about-photo-shadow {
+      0%, 35.71% {
+        filter: drop-shadow(5px 5px 15px rgba(0, 0, 0, 0));
+        animation-timing-function: ease-in;
+      }
+      39.29%, 96.43% {
+        filter: drop-shadow(5px 5px 15px rgba(0, 0, 0, 0.15));
+        animation-timing-function: linear;
+      }
+      100% {
+        filter: drop-shadow(5px 5px 15px rgba(0, 0, 0, 0));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-title,
+      .about-image-frame,
+      .about-image-frame::after {
+        animation: none !important;
+      }
     }
