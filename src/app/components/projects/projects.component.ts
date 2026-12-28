@@ -28,7 +28,8 @@ export class PortfolioComponent implements AfterViewInit, OnDestroy {
       technologies: ['Angular', 'TypeScript', 'HTML', 'CSS', 'Firebase'],
       image: './projects/join.png',
       github: 'https://github.com/naiba19/Join',
-      demo: ''
+      // Temporary live link until the own domain is set up
+      demo: 'https://join-3328.developerakademie.net/#/login'
     },
     {
       id: 2,
@@ -44,7 +45,7 @@ export class PortfolioComponent implements AfterViewInit, OnDestroy {
       name: 'Pokédex',
       descriptionKey: 'portfolio.projects.pokedex',
       technologies: ['JavaScript', 'HTML', 'CSS', 'Api'],
-      image: './projects/pokedex.png',
+      image: './projects/pokedex.jpg',
       github: 'https://github.com/naiba19/Pokedex',
       demo: 'https://naibaradshabov.developerakademie.net/Pokedex/index.html'
     }

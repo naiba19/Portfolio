@@ -507,8 +507,10 @@
       /* The container hugs the 316px photo, so frame and arrow line up.
          Photo left: frame 10px right and 12px down, arrow on its right
          edge; photo right: the other way round. */
+      /* 316px like Figma; on narrow phones 8px narrower than the column so
+         the arrow (28.75px past the photo, 24px page padding) stays on screen */
       .project-image-container {
-        width: min(316px, 100%);
+        width: min(316px, calc(100% - 8px));
         justify-self: start;
         --frame-x: 10px;
         --frame-offset: 12px;
