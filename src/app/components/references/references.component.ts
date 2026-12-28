@@ -33,10 +33,10 @@ export class ReferencesComponent {
       linkedin: 'https://www.linkedin.com/in/patrickwagnerdev/'
     },
     {
-      // Placeholder: replace with a real reference before submitting
-      name: 'Lorem Ipsum',
-      role: 'Team Partner',
-      textKey: 'references.placeholder'
+      name: 'Neelima Bhupati',
+      role: 'Full Stack Web & C++ Developer',
+      textKey: 'references.neelima',
+      linkedin: 'https://www.linkedin.com/in/neelima-bhupati/'
     }
   ];
 
