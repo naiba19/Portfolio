@@ -44,7 +44,7 @@ export class PortfolioComponent implements AfterViewInit, OnDestroy {
       id: 3,
       name: 'Pokédex',
       descriptionKey: 'portfolio.projects.pokedex',
-      technologies: ['JavaScript', 'HTML', 'CSS', 'Api'],
+      technologies: ['HTML', 'CSS', 'JavaScript', 'REST API'],
       image: './projects/pokedex.jpg',
       github: 'https://github.com/naiba19/Pokedex',
       demo: 'https://naibaradshabov.developerakademie.net/Pokedex/index.html'

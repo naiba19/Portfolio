@@ -50,7 +50,7 @@
     "liveDemo": "Live demo",
     "projectAria": " project",
     "projects": {
-      "pokedex": "A Pokédex application with PokéAPI integration, dynamic loading of Pokémon data, filtering features, and responsive design.",
+      "pokedex": "A responsive web app for exploring all 1,025 Pokémon, built with plain HTML, CSS and JavaScript. It includes a search, a detail view with base stats and full evolution trees, all based on data from the PokéAPI. It also supports keyboard navigation and shows clear messages when something can't be loaded.",
       "pollo": "A classic jump-and-run game where Pepe explores the world, jumps over obstacles, and fights enemies to reach his goal.",
       "join": "A Kanban-based project management tool with task management, user assignment, and clear status views."
     }
