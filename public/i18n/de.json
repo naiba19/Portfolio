@@ -51,7 +51,7 @@
     "projectAria": "-Projekt",
     "projects": {
       "pokedex": "Eine responsive Web-App, mit der man alle 1.025 Pokémon entdecken kann, entwickelt mit reinem HTML, CSS und JavaScript. Sie bietet eine Suche und eine Detailansicht mit Basiswerten und vollständigen Entwicklungsreihen. Die Daten stammen aus der PokéAPI. Die App lässt sich auch per Tastatur bedienen und zeigt verständliche Meldungen, wenn etwas nicht geladen werden kann.",
-      "pollo": "Ein klassisches Jump-and-Run-Spiel, in dem Pepe die Welt erkundet, über Hindernisse springt und gegen Gegner kämpft, um sein Ziel zu erreichen.",
+      "pollo": "Ein 2D-Jump-and-Run-Browserspiel: Hilf Pepe, die Wüste zu durchqueren, sammle Münzen und Salsaflaschen und besiege den riesigen Endboss. Spielbar auf Desktop, Tablet und Smartphone.",
       "join": "Ein Kanban-gestütztes Projektmanagement-Tool mit Aufgabenverwaltung, Benutzerzuweisung und übersichtlichen Statusansichten."
     }
   },

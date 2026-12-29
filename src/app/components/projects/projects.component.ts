@@ -35,8 +35,8 @@ export class PortfolioComponent implements AfterViewInit, OnDestroy {
       id: 2,
       name: 'El Pollo Loco',
       descriptionKey: 'portfolio.projects.pollo',
-      technologies: ['JavaScript', 'HTML', 'CSS'],
-      image: './projects/el_pollo_loco.png',
+      technologies: ['HTML', 'CSS', 'JavaScript'],
+      image: './projects/el-pollo-loco.jpg',
       github: 'https://github.com/naiba19/El_Pollo_Loco',
       demo: 'https://naibaradshabov.developerakademie.net/El_Pollo_Loco/El_Pollo_Loco/index.html'
     },
